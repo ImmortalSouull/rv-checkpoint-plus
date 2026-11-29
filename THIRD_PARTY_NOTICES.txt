@@ -1,0 +1,5 @@
+THIRD-PARTY NOTICES for RV Checkpoint+
+============================================================
+
+RE-UE4SS (Unreal Engine scripting system) - https://github.com/UE4SS-RE/RE-UE4SS
+MIT License. Not shipped with the mod: the player installs it separately.
