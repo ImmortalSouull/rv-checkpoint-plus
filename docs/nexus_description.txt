@@ -1,5 +1,3 @@
-[center][img]https://raw.githubusercontent.com/ImmortalSouull/rv-checkpoint-plus/main/docs/images/banner.png[/img][/center]
-
 The most common complaint in recent negative Steam reviews: you can only save at fixed checkpoints. One bad jump, one glitch or one bear sends the whole group back, and a reload throws away the repairs you made since then.
 
 RV Checkpoint+ adds:
