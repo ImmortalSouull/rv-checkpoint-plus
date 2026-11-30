@@ -1,8 +1,16 @@
-# RV Checkpoint+ (RV There Yet?)
+<!-- header:start -->
+<p align="center"><img src="docs/images/banner.png" alt="rv-checkpoint-plus" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/ImmortalSouull/rv-checkpoint-plus/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/ImmortalSouull/rv-checkpoint-plus?style=for-the-badge&color=7a2420&label=version"></a>
+  <img alt="Game" src="https://img.shields.io/badge/game-RV%20There%20Yet%3F-26262c?style=for-the-badge">
+  <a href="https://www.nexusmods.com/rvthereyet/mods/79"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus-Mods-26262c?style=for-the-badge"></a>
+  <a href="https://github.com/ImmortalSouull"><img alt="Author" src="https://img.shields.io/badge/by-ImmortalSouull-26262c?style=for-the-badge"></a>
+</p>
+<!-- header:end -->
 
 **English** | [Русский](README.ru.md) | [Polski](README.pl.md)
 
-![RV Checkpoint+](showcase/nexus/final/01_cover.jpg)
 
 The most common complaint in recent negative Steam reviews: you can only save at fixed checkpoints. One bad jump,
 one glitch or one bear sends the whole group back, and a reload throws away the repairs you made since then.
