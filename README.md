@@ -62,10 +62,13 @@ Delete `ue4ss\Mods\RVCheckpointPlus`. Quick saves live in its `saves` folder. Yo
 changed, except by the game's own save function.
 
 ## Compatibility
-- Tested on game version **v1.4.1.22052** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
+- Tested on game version **v1.4.1.22327** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 
 ## Changes
+- **1.2.0**: checked on game v1.4.1.22327 (quick save / load, RV back on the spot within centimetres). Error and crash
+  reports, so problems get fixed faster (`send_reports = false` in `config.lua` turns them off; no personal data).
+  New license: all rights reserved, official downloads only from GitHub and Nexus Mods.
 - **1.1.0**: co-op fix (RV armor under the ground / RV exploding for friends after a load), RV lands on its wheels
   instead of dropping from 3 m, players are restored around the RV and protected while loading (no more death loops),
   game-over loop guard, 3 rotating backups of the game save (Shift+F9), package with UE4SS included, tested on v1.4.1.

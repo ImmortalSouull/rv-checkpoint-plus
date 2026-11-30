@@ -64,11 +64,14 @@ Usuń `ue4ss\Mods\RVCheckpointPlus`. Szybkie zapisy są w jego folderze `saves`.
 zmieniane, poza własną funkcją zapisu gry.
 
 ## Zgodność
-- Sprawdzone na wersji gry **v1.4.1.22052** (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
+- Sprawdzone na wersji gry **v1.4.1.22327** (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
 - Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw
   zaktualizuj UE4SS.
 
 ## Zmiany
+- **1.2.0**: sprawdzone na wersji gry v1.4.1.22327 (szybki zapis / wczytanie, kamper wraca na miejsce z dokładnością
+  do centymetrów). Raporty błędów i awarii, żeby szybciej naprawiać problemy (`send_reports = false` w `config.lua`
+  wyłącza; bez danych osobowych). Nowa licencja: wszelkie prawa zastrzeżone, pobieranie tylko z GitHuba i Nexus Mods.
 - **1.1.0**: naprawiona kooperacja (pancerz pod ziemią / kamper wybucha u znajomych po wczytaniu), kamper staje na
   kołach zamiast spadać z 3 m, gracze wracają wokół kampera i są chronieni podczas wczytywania (koniec pętli śmierci),
   ochrona przed pętlą game over, 3 rotacyjne kopie zapisu gry (Shift+F9), paczka z UE4SS, sprawdzone na v1.4.1.
