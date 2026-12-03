@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-[English](README.md) | **Русский** | [Polski](README.pl.md)
+[English](README.md) · **Русский** · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 
 Самая частая жалоба в свежих негативных отзывах в Steam: сохраняться можно только на фиксированных чекпоинтах.

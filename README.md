@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-**English** | [Русский](README.ru.md) | [Polski](README.pl.md)
+**English** · [Русский](README.ru.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 
 The most common complaint in recent negative Steam reviews: you can only save at fixed checkpoints. One bad jump,

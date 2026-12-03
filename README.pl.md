@@ -9,7 +9,7 @@
 </p>
 <!-- header:end -->
 
-[English](README.md) | [Русский](README.ru.md) | **Polski**
+[English](README.md) · [Русский](README.ru.md) · **Polski** · [Deutsch](README.de.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
 
 Najczęstsza skarga w świeżych negatywnych recenzjach na Steam: zapisywać można tylko na stałych punktach kontrolnych.

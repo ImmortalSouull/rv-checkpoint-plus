@@ -220,4 +220,284 @@ Tłumaczenie przygotowane przy pomocy AI.
 © 2026 ImmortalSouull. Wszelkie prawa zastrzeżone — ten mod [b]nie jest open source[/b]. Publikuję go tylko tutaj, na GitHubie, i na [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url]. Możesz w niego grać, pokazywać go w filmach i na streamach (podając nazwę moda, autora ImmortalSouull i link do strony, z której go pobrano) oraz dodawać go do kolekcji Nexus. Ponowne wrzucanie, zmienione wersje, tłumaczenia i używanie kodu wymagają mojej zgody — Discord: [b]immortal_souul[/b]. Pełne warunki: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/LICENSE]LICENSE[/url]; komponenty innych autorów: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
 [/spoiler]
 
+[spoiler=Deutsch]
+Die häufigste Beschwerde in negativen Steam-Rezensionen: Man kann nur an festen Checkpoints speichern. Ein schlechter Sprung, ein Fehler oder ein Bär, und die ganze Gruppe muss zurück, und ein Neuladen wirft die Reparaturen seitdem weg.
+
+RV Checkpoint+ fügt hinzu:
+
+[list]
+[*][b]Taste[/b] — Was sie macht
+[*][b]F5[/b] — [b]Schnellspeichern.[/b] Speichert das Wohnmobil sofort: Schäden, Reparaturen, Gegenstände darauf, Inventar und wo es steht.
+[*][b]F9[/b] — [b]Schnellladen.[/b] Bringt dich zum letzten Schnellspeicherstand zurück, nicht zum Checkpoint.
+[*][b]Umschalt+F9[/b] — [b]Sicherungen.[/b] Die Mod behält die letzten 3 Kopien des Spielstands des Spiels (bei jedem Schnellspeichern und Checkpoint). Umschalt+F9 listet sie (nochmal drücken für ältere), F9 stellt die gewählte wieder her. Ein kaputter Spielstand ruiniert den Lauf nicht mehr.
+[*][b]F8[/b] — [b]Checkpoint-Menü.[/b] Zurück zu jedem früheren Checkpoint, etwa um einen vergessenen Gegenstand zu holen. F8 erneut geht weiter zurück, F9 springt hin, oder warten bricht ab. Das Wohnmobil behält seine aktuellen Reparaturen.
+[*][b]F7[/b] — [b]Wohnmobil bergen.[/b] Umgekippt, festgefahren oder durch die Welt gefallen? Der erste Druck hebt es frei. Ein zweiter Druck innerhalb weniger Sekunden stellt es an der letzten sicheren Stelle auf die Räder.
+[*][b]F6[/b] — [b]Befreien.[/b] Setzt dich neben die Tür des Wohnmobils. [b]Umschalt+F6[/b] holt alle Spieler zum Wohnmobil.
+[*][b](auto)[/b] — [b]Reparaturen werden gespeichert[/b], ein paar Sekunden nachdem das Wohnmobil repariert wurde, sodass ein Neuladen sie nicht rückgängig macht.
+[/list]
+
+Mehr Details:
+[list]
+[*][b]Game Over behält deinen Schnellspeicherstand.[/b] Wird das Wohnmobil zerstört, startet das Spiel neu und die Mod setzt Wohnmobil und Spieler zurück an deinen Schnellspeicherstand, nicht an den Checkpoint.
+[*][b]Mitten auf der Strecke aufhören.[/b] F5 drücken, beenden, später [i]Spiel laden[/i] — und du machst am Schnellspeicherstand weiter.
+[*][b]Alte Schnellspeicherstände verfallen.[/b] Ein neuer Checkpoint ersetzt den alten. Ein neues Spiel mit einem alten Namen ignoriert die alte Datei.
+[*][b]Keine kaputten Spielstände.[/b] Die Mod speichert nicht, solange das Wohnmobil in der Luft oder auf der Seite liegt.
+[*][b]Sicheres Laden.[/b] Das Wohnmobil wird gerade auf seine Räder gestellt, die Spieler erscheinen um das Wohnmobil (auf dem Boden, nie in der Luft), und niemand nimmt Schaden, während ein Schnellspeicherstand lädt.
+[/list]
+
+[size=4][b][color=#c0473a]Installation[/color][/b][/size]
+Die Mod läuft mit [b]UE4SS[/b]. Ohne UE4SS passiert gar nichts, und Vortex installiert UE4SS nicht für dich.
+
+[b]Am einfachsten:[/b] [font=Courier New]RVCheckpointPlus-<Version>-with-UE4SS.zip[/font] herunterladen und in den Spielordner entpacken ([font=Courier New]...\steamapps\common\RV There Yet?[/font], der Ordner mit [font=Courier New]Ride.exe[/font]). Darin sind UE4SS und die Mod schon an den richtigen Stellen. Spiel starten; beim Druck auf F5 erscheint eine Meldung.
+
+[b]Von Hand / UE4SS schon vorhanden:[/b]
+[list=1]
+[*][font=Courier New]dwmapi.dll[/font] und den Ordner [font=Courier New]ue4ss[/font] aus einem aktuellen [url=https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest]RE-UE4SS-Experimental-Build[/url] neben [font=Courier New]RV There Yet?\Ride\Binaries\Win64\Ride-Win64-Shipping.exe[/font] kopieren. Alte UE4SS-Builds starten mit Spiel v1.4 evtl. nicht.
+[*]Den Ordner [font=Courier New]RVCheckpointPlus[/font] nach [font=Courier New]...\Win64\ue4ss\Mods\[/font] kopieren. [font=Courier New]enabled.txt[/font] ist schon drin.
+[*]Spiel starten.
+[/list]
+
+Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: Tasten, Auto-Speichern nach Reparatur, zeitgesteuertes Auto-Speichern und Dauer der Bildschirmmeldungen.
+
+[size=4][b][color=#c0473a]Mehrspieler[/color][/b][/size]
+[list]
+[*]Nur der [b]Host[/b] braucht die Mod. Spielstände und Checkpoints gehören in diesem Spiel dem Host. Spieler ohne Mod können beitreten.
+[*]Das Wohnmobil wird mit dem spieleigenen Netzwerk-Teleport bewegt, sodass sich jede Kopie gleich bewegt.
+[*]Spieler werden mit dem spieleigenen [font=Courier New]TeleportPlayerTo[/font] bewegt.
+[*]Im Koop getestet mit Host + einem Freund (zwei Spielkopien). Der Freund darf die Mod auch haben: Sein F6 funktioniert, Host-Tasten sagen ihm nur, dass sie dem Host gehören.
+[/list]
+
+[size=4][b][color=#c0473a]Deinstallieren[/color][/b][/size]
+[font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font] löschen. Schnellspeicherstände liegen in dessen Ordner [font=Courier New]saves[/font]. Deine normalen Spielstände werden nie verändert, außer durch die Speicherfunktion des Spiels selbst.
+
+[size=4][b][color=#c0473a]Kompatibilität[/color][/b][/size]
+[list]
+[*]Getestet mit Spielversion [b]v1.4.1.22327[/b] (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
+[/list]
+
+[size=4][b][color=#c0473a]Änderungen[/color][/b][/size]
+Siehe die [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/README.md#changes]englische Seite[/url].
+
+[size=4][b][color=#c0473a]Mitwirkende[/color][/b][/size]
+[list]
+[*]Mod erstellt von Claude (KI von Anthropic) für [url=https://www.nexusmods.com/profile/ImmortalSouull]ImmortalSouull[/url], der sie im Spiel getestet hat und veröffentlicht.
+[*]UE4SS vom UE4SS-RE-Team.
+[*]RV There Yet? von Nuggets Entertainment.
+[/list]
+
+[size=4][b][color=#c0473a]Lizenz[/color][/b][/size]
+© 2026 ImmortalSouull. Alle Rechte vorbehalten — diese Mod ist [b]nicht Open Source[/b]. Sie wird nur hier auf GitHub und auf [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url] veröffentlicht. Du darfst sie spielen, in Videos und Streams zeigen (nenne die Mod, ihren Autor ImmortalSouull und die Seite, von der du sie geladen hast, mit Link) und sie zu Nexus Collections hinzufügen. Neu-Uploads, veränderte Versionen, Übersetzungen und die Wiederverwendung des Codes brauchen meine Erlaubnis — Discord: [b]immortal_souul[/b]. Vollständige Bedingungen: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/LICENSE]LICENSE[/url]; Teile Dritter: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+[/spoiler]
+
+[spoiler=Español]
+La queja más común en las reseñas negativas de Steam: solo puedes guardar en puntos de control fijos. Un mal salto, un fallo o un oso, y todo el grupo vuelve atrás; además, recargar tira a la basura las reparaciones hechas desde entonces.
+
+RV Checkpoint+ añade:
+
+[list]
+[*][b]Tecla[/b] — Qué hace
+[*][b]F5[/b] — [b]Guardado rápido.[/b] Guarda la autocaravana al momento: daños, reparaciones, objetos encima, inventario y dónde está.
+[*][b]F9[/b] — [b]Carga rápida.[/b] Te devuelve a tu último guardado rápido, no al punto de control.
+[*][b]Mayús+F9[/b] — [b]Copias de seguridad.[/b] El mod guarda las 3 últimas copias de la partida del juego (una en cada guardado rápido y punto de control). Mayús+F9 las lista (pulsa otra vez para las más antiguas) y F9 restaura la elegida. Una partida rota ya no arruina la expedición.
+[*][b]F8[/b] — [b]Menú de puntos de control.[/b] Vuelve a cualquier punto anterior, por ejemplo para buscar un objeto olvidado. F8 otra vez retrocede más, F9 va, o espera para cancelar. La autocaravana conserva sus reparaciones actuales.
+[*][b]F7[/b] — [b]Rescatar autocaravana.[/b] ¿Volcada, atascada o caída a través del mundo? La primera pulsación la libera. Una segunda en pocos segundos la pone sobre sus ruedas en el último lugar seguro.
+[*][b]F6[/b] — [b]Desatascar.[/b] Te pone junto a la puerta de la autocaravana. [b]Mayús+F6[/b] lleva a todos los jugadores a la autocaravana.
+[*][b](auto)[/b] — [b]Las reparaciones se guardan[/b] unos segundos después de reparar la autocaravana, así que recargar ya no las deshace.
+[/list]
+
+Más detalles:
+[list]
+[*][b]El fin de partida conserva tu guardado rápido.[/b] Si la autocaravana se destruye, el juego se reinicia y el mod devuelve la autocaravana y a los jugadores a tu guardado rápido, no al punto de control.
+[*][b]Salir a mitad de ruta.[/b] Pulsa F5, sal y luego usa [i]Cargar partida[/i]: sigues desde el guardado rápido.
+[*][b]Los guardados rápidos antiguos caducan.[/b] Un nuevo punto de control sustituye al anterior. Una partida nueva con un nombre antiguo ignora el archivo viejo.
+[*][b]Sin guardados rotos.[/b] El mod no guarda mientras la autocaravana está en el aire o de lado.
+[*][b]Carga segura.[/b] La autocaravana se coloca recta sobre sus ruedas, los jugadores vuelven alrededor de ella (en el suelo, nunca en el aire) y nadie recibe daño mientras carga un guardado rápido.
+[/list]
+
+[size=4][b][color=#c0473a]Instalación[/color][/b][/size]
+El mod funciona con [b]UE4SS[/b]. Sin él no pasa nada, y Vortex no instala UE4SS por ti.
+
+[b]Lo más fácil:[/b] descarga [font=Courier New]RVCheckpointPlus-<versión>-with-UE4SS.zip[/font] y descomprímelo en la carpeta del juego ([font=Courier New]...\steamapps\common\RV There Yet?[/font], la que tiene [font=Courier New]Ride.exe[/font]). Ya trae UE4SS y el mod en su sitio. Inicia el juego; al pulsar F5 aparece un mensaje.
+
+[b]A mano / ya tienes UE4SS:[/b]
+[list=1]
+[*]Copia [font=Courier New]dwmapi.dll[/font] y la carpeta [font=Courier New]ue4ss[/font] de una [url=https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest]versión experimental reciente de RE-UE4SS[/url] junto a [font=Courier New]RV There Yet?\Ride\Binaries\Win64\Ride-Win64-Shipping.exe[/font]. Las versiones antiguas de UE4SS pueden no arrancar con el juego v1.4.
+[*]Copia la carpeta [font=Courier New]RVCheckpointPlus[/font] en [font=Courier New]...\Win64\ue4ss\Mods\[/font]. Ya incluye [font=Courier New]enabled.txt[/font].
+[*]Inicia el juego.
+[/list]
+
+Los ajustes están en [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, guardado automático tras reparar, guardado automático por tiempo y duración de los mensajes en pantalla.
+
+[size=4][b][color=#c0473a]Multijugador[/color][/b][/size]
+[list]
+[*]Solo el [b]anfitrión[/b] necesita el mod. En este juego las partidas y los puntos de control son del anfitrión. Los jugadores sin el mod pueden unirse.
+[*]La autocaravana se mueve con el teletransporte de red del propio juego, así que todas las copias se mueven igual.
+[*]Los jugadores se mueven con el [font=Courier New]TeleportPlayerTo[/font] del propio juego.
+[*]Probado en cooperativo como anfitrión + un amigo (dos copias del juego). El amigo también puede tener el mod: su F6 funciona y las teclas del anfitrión solo le avisan.
+[/list]
+
+[size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
+Borra [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Los guardados rápidos están en su carpeta [font=Courier New]saves[/font]. Tus partidas normales nunca se cambian, salvo por la función de guardado del propio juego.
+
+[size=4][b][color=#c0473a]Compatibilidad[/color][/b][/size]
+[list]
+[*]Probado con la versión del juego [b]v1.4.1.22327[/b] (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
+[*]No sustituye archivos del juego ni usa mods pak. Si deja de funcionar tras una actualización, actualiza primero UE4SS.
+[/list]
+
+[size=4][b][color=#c0473a]Cambios[/color][/b][/size]
+Consulta la [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/README.md#changes]página en inglés[/url].
+
+[size=4][b][color=#c0473a]Créditos[/color][/b][/size]
+[list]
+[*]Mod creado por Claude (IA de Anthropic) para [url=https://www.nexusmods.com/profile/ImmortalSouull]ImmortalSouull[/url], que lo probó en el juego y lo publica.
+[*]UE4SS del equipo UE4SS-RE.
+[*]RV There Yet? de Nuggets Entertainment.
+[/list]
+
+[size=4][b][color=#c0473a]Licencia[/color][/b][/size]
+© 2026 ImmortalSouull. Todos los derechos reservados — este mod [b]no es de código abierto[/b]. Solo se publica aquí en GitHub y en [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url]. Puedes jugarlo, mostrarlo en vídeos y directos (indica el mod, su autor ImmortalSouull y la página de donde lo descargaste, con enlace) y añadirlo a Nexus Collections. Volver a subirlo, versiones modificadas, traducciones y reutilizar el código requieren mi permiso — Discord: [b]immortal_souul[/b]. Condiciones completas: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/LICENSE]LICENSE[/url]; partes de terceros: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+[/spoiler]
+
+[spoiler=Português (BR)]
+A reclamação mais comum nas análises negativas da Steam: só dá para salvar em checkpoints fixos. Um pulo errado, um bug ou um urso, e o grupo inteiro volta; e recarregar joga fora os reparos feitos desde então.
+
+O RV Checkpoint+ adiciona:
+
+[list]
+[*][b]Tecla[/b] — O que faz
+[*][b]F5[/b] — [b]Salvamento rápido.[/b] Salva o trailer na hora: danos, reparos, itens em cima, inventário e onde ele está.
+[*][b]F9[/b] — [b]Carregamento rápido.[/b] Leva você ao último salvamento rápido, não ao checkpoint.
+[*][b]Shift+F9[/b] — [b]Backups.[/b] O mod guarda as 3 últimas cópias do save do jogo (uma a cada salvamento rápido e checkpoint). Shift+F9 lista (aperte de novo para as mais antigas), F9 restaura a escolhida. Um save quebrado não estraga mais a viagem.
+[*][b]F8[/b] — [b]Menu de checkpoints.[/b] Volte a qualquer checkpoint anterior, por exemplo para buscar um item esquecido. F8 de novo volta mais, F9 vai, ou espere para cancelar. O trailer mantém os reparos atuais.
+[*][b]F7[/b] — [b]Recuperar trailer.[/b] Capotou, atolou ou caiu através do mundo? O primeiro aperto o solta. Um segundo em poucos segundos o coloca sobre as rodas no último lugar seguro.
+[*][b]F6[/b] — [b]Desatolar.[/b] Coloca você ao lado da porta do trailer. [b]Shift+F6[/b] traz todos os jogadores para o trailer.
+[*][b](auto)[/b] — [b]Os reparos são salvos[/b] alguns segundos depois de consertar o trailer, então recarregar não os desfaz mais.
+[/list]
+
+Mais detalhes:
+[list]
+[*][b]O fim de jogo mantém seu salvamento rápido.[/b] Quando o trailer é destruído, o jogo reinicia e o mod coloca o trailer e os jogadores de volta no salvamento rápido, não no checkpoint.
+[*][b]Sair no meio da rota.[/b] Aperte F5, saia e depois use [i]Carregar jogo[/i]: você continua do salvamento rápido.
+[*][b]Salvamentos rápidos antigos expiram.[/b] Um novo checkpoint substitui o anterior. Um jogo novo com um nome antigo ignora o arquivo velho.
+[*][b]Sem saves quebrados.[/b] O mod não salva enquanto o trailer está no ar ou de lado.
+[*][b]Carregamento seguro.[/b] O trailer é colocado reto sobre as rodas, os jogadores voltam em volta dele (no chão, nunca no ar) e ninguém leva dano enquanto um salvamento rápido carrega.
+[/list]
+
+[size=4][b][color=#c0473a]Instalação[/color][/b][/size]
+O mod roda com o [b]UE4SS[/b]. Sem ele nada acontece, e o Vortex não instala o UE4SS para você.
+
+[b]Mais fácil:[/b] baixe [font=Courier New]RVCheckpointPlus-<versão>-with-UE4SS.zip[/font] e extraia na pasta do jogo ([font=Courier New]...\steamapps\common\RV There Yet?[/font], a que tem [font=Courier New]Ride.exe[/font]). Ele já traz o UE4SS e o mod nos lugares certos. Inicie o jogo; ao apertar F5 aparece uma mensagem.
+
+[b]Manual / você já tem UE4SS:[/b]
+[list=1]
+[*]Copie [font=Courier New]dwmapi.dll[/font] e a pasta [font=Courier New]ue4ss[/font] de uma [url=https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest]versão experimental recente do RE-UE4SS[/url] para o lado de [font=Courier New]RV There Yet?\Ride\Binaries\Win64\Ride-Win64-Shipping.exe[/font]. Versões antigas do UE4SS podem não iniciar no jogo v1.4.
+[*]Copie a pasta [font=Courier New]RVCheckpointPlus[/font] para [font=Courier New]...\Win64\ue4ss\Mods\[/font]. Ela já tem o [font=Courier New]enabled.txt[/font].
+[*]Inicie o jogo.
+[/list]
+
+As configurações ficam em [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, salvamento automático após reparo, salvamento automático por tempo e duração das mensagens na tela.
+
+[size=4][b][color=#c0473a]Multijogador[/color][/b][/size]
+[list]
+[*]Só o [b]anfitrião[/b] precisa do mod. Neste jogo os saves e checkpoints são do anfitrião. Jogadores sem o mod podem entrar.
+[*]O trailer é movido com o teleporte de rede do próprio jogo, então todas as cópias se movem igual.
+[*]Os jogadores são movidos com o [font=Courier New]TeleportPlayerTo[/font] do próprio jogo.
+[*]Testado em cooperativo como anfitrião + um amigo (duas cópias do jogo). O amigo também pode ter o mod: o F6 dele funciona e as teclas do anfitrião só avisam.
+[/list]
+
+[size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
+Apague [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Os salvamentos rápidos ficam na pasta [font=Courier New]saves[/font] dele. Seus saves normais nunca são alterados, exceto pela função de salvar do próprio jogo.
+
+[size=4][b][color=#c0473a]Compatibilidade[/color][/b][/size]
+[list]
+[*]Testado na versão do jogo [b]v1.4.1.22327[/b] (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Não substitui arquivos do jogo nem usa mods pak. Se parar de funcionar após uma atualização, atualize primeiro o UE4SS.
+[/list]
+
+[size=4][b][color=#c0473a]Mudanças[/color][/b][/size]
+Veja a [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/README.md#changes]página em inglês[/url].
+
+[size=4][b][color=#c0473a]Créditos[/color][/b][/size]
+[list]
+[*]Mod criado pelo Claude (IA da Anthropic) para [url=https://www.nexusmods.com/profile/ImmortalSouull]ImmortalSouull[/url], que o testou no jogo e o publica.
+[*]UE4SS pela equipe UE4SS-RE.
+[*]RV There Yet? da Nuggets Entertainment.
+[/list]
+
+[size=4][b][color=#c0473a]Licença[/color][/b][/size]
+© 2026 ImmortalSouull. Todos os direitos reservados — este mod [b]não é de código aberto[/b]. Ele só é publicado aqui no GitHub e no [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url]. Você pode jogá-lo, mostrá-lo em vídeos e lives (cite o mod, o autor ImmortalSouull e a página de onde baixou, com link) e adicioná-lo a Nexus Collections. Reenvios, versões modificadas, traduções e reaproveitamento do código precisam da minha permissão — Discord: [b]immortal_souul[/b]. Termos completos: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/LICENSE]LICENSE[/url]; partes de terceiros: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url].
+[/spoiler]
+
+[spoiler=简体中文]
+Steam 近期差评里最常见的抱怨：只能在固定的检查点存档。一次跳错、一个 bug 或一头熊，整队人就得回去重来， 而且读档会把之后做的修理全部丢掉。
+
+RV Checkpoint+ 增加了：
+
+[list]
+[*][b]按键[/b] — 作用
+[*][b]F5[/b] — [b]快速存档。[/b] 立即保存房车：损坏、修理、车上的物品、背包以及停放位置。
+[*][b]F9[/b] — [b]快速读档。[/b] 回到你最近的快速存档，而不是检查点。
+[*][b]Shift+F9[/b] — [b]备份。[/b] 模组会保留游戏自身存档的最近 3 份副本（每次快速存档和检查点各一份）。Shift+F9 列出它们（再按显示更早的），F9 恢复所选的一份。存档损坏也不会毁掉整趟旅程。
+[*][b]F8[/b] — [b]检查点菜单。[/b] 回到任意更早的检查点，比如去拿漏掉的物品。再按 F8 继续往前，F9 前往，等待则取消。房车会保留当前的修理状态。
+[*][b]F7[/b] — [b]救援房车。[/b] 翻车、卡住或掉出世界？第一次按会把它抬出来。几秒内再按一次，会把它正着放回最后一个安全位置。
+[*][b]F6[/b] — [b]脱困。[/b] 把你放到房车门边。[b]Shift+F6[/b] 把所有玩家都带到房车旁。
+[*][b]（自动）[/b] — [b]修理会被保存[/b]：房车修好几秒后自动保存，读档不会再撤销修理。
+[/list]
+
+更多细节：
+[list]
+[*][b]游戏结束会保留你的快速存档。[/b] 房车被毁时游戏会重开，模组会把房车和玩家放回快速存档的位置，而不是检查点。
+[*][b]半路退出。[/b] 按 F5，退出，之后用“读取游戏”即可从快速存档继续。
+[*][b]旧的快速存档会过期。[/b] 到达新的检查点会替换旧的快速存档。新游戏沿用旧名字时会忽略旧文件。
+[*][b]不会出坏档。[/b] 房车在空中或侧翻时模组不会存档。
+[*][b]安全读档。[/b] 房车会被端正地放在车轮上，玩家会出现在房车周围（在地面上，绝不会悬空），读取快速存档期间没有人会受伤。
+[/list]
+
+[size=4][b][color=#c0473a]安装[/color][/b][/size]
+本模组需要 [b]UE4SS[/b] 才能运行。没有它什么都不会发生，Vortex 也不会替你安装 UE4SS。
+
+[b]最简单：[/b] 下载 [font=Courier New]RVCheckpointPlus-<版本>-with-UE4SS.zip[/font]，解压到游戏文件夹（[font=Courier New]...\steamapps\common\RV There Yet?[/font]， 也就是有 [font=Courier New]Ride.exe[/font] 的那个文件夹）。里面已经把 UE4SS 和模组放在正确位置。启动游戏，按 F5 时屏幕上会出现提示。
+
+[b]手动 / 你已经装了 UE4SS：[/b]
+[list=1]
+[*]从较新的 [url=https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest]RE-UE4SS 实验版[/url] 中把 [font=Courier New]dwmapi.dll[/font] 和 [font=Courier New]ue4ss[/font] 文件夹复制到 [font=Courier New]RV There Yet?\Ride\Binaries\Win64\Ride-Win64-Shipping.exe[/font] 旁边。旧版 UE4SS 可能无法在游戏 v1.4 上启动。
+[*]把 [font=Courier New]RVCheckpointPlus[/font] 文件夹复制到 [font=Courier New]...\Win64\ue4ss\Mods\[/font]。里面已经有 [font=Courier New]enabled.txt[/font]。
+[*]启动游戏。
+[/list]
+
+设置在 [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font] 中：按键、修理后自动存档、定时自动存档以及屏幕提示的显示时长。
+
+[size=4][b][color=#c0473a]多人游戏[/color][/b][/size]
+[list]
+[*]只有[b]房主[/b]需要安装模组。本游戏中存档和检查点属于房主。没有模组的玩家也能加入。
+[*]房车通过游戏自带的网络传送移动，所以每个人那里的房车都会同样移动。
+[*]玩家通过游戏自带的 [font=Courier New]TeleportPlayerTo[/font] 移动。
+[*]已在合作中测试（房主 + 一位好友，两个游戏副本）。好友也可以安装模组：他的 F6 可用，房主专用按键只会提示他。
+[/list]
+
+[size=4][b][color=#c0473a]卸载[/color][/b][/size]
+删除 [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]。快速存档保存在它的 [font=Courier New]saves[/font] 文件夹里。你的普通存档除了游戏自身的存档功能外，永远不会被修改。
+
+[size=4][b][color=#c0473a]兼容性[/color][/b][/size]
+[list]
+[*]已在游戏版本 [b]v1.4.1.22327[/b]（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
+[*]不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
+[/list]
+
+[size=4][b][color=#c0473a]更新记录[/color][/b][/size]
+见[url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/README.md#changes]英文页面[/url]。
+
+[size=4][b][color=#c0473a]致谢[/color][/b][/size]
+[list]
+[*]模组由 Claude（Anthropic 的 AI）为 [url=https://www.nexusmods.com/profile/ImmortalSouull]ImmortalSouull[/url] 制作，由其在游戏中测试并发布。
+[*]UE4SS 由 UE4SS-RE 团队开发。
+[*]RV There Yet? 由 Nuggets Entertainment 开发。
+[/list]
+
+[size=4][b][color=#c0473a]许可[/color][/b][/size]
+© 2026 ImmortalSouull。保留所有权利——本模组[b]不是开源的[/b]。它只发布在 GitHub 和 [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url]。你可以游玩、在视频和直播中展示（注明模组名、作者 ImmortalSouull 以及下载页面并附链接），也可以加入 Nexus Collections。重新上传、修改版本、翻译和复用代码需要我的许可——Discord：[b]immortal_souul[/b]。完整条款：[url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/LICENSE]LICENSE[/url]；第三方部分：[url=https://github.com/ImmortalSouull/rv-checkpoint-plus/blob/main/THIRD_PARTY_NOTICES.txt]THIRD_PARTY_NOTICES.txt[/url]。
+[/spoiler]
+
 [center][color=#9a948e]Official pages: [url=https://github.com/ImmortalSouull/rv-checkpoint-plus]GitHub[/url] · [url=https://www.nexusmods.com/rvthereyet/mods/79]Nexus Mods[/url] · more mods: [url=https://www.nexusmods.com/profile/ImmortalSouull/mods]ImmortalSouull[/url][/color][/center]
