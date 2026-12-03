@@ -74,6 +74,8 @@ changed, except by the game's own save function.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 
 ## Changes
+- **1.2.1**: reports never carry your Steam friends' names; the report log keeps its last lines before a crash; logs and
+  reports show the game build and the mod version.
 - **1.2.0**: checked on game v1.4.1.22327 (quick save / load, RV back on the spot within centimetres). Error and crash
   reports, so problems get fixed faster (`send_reports = false` in `config.lua` turns them off; no personal data).
   New license: all rights reserved, official downloads only from GitHub and Nexus Mods.

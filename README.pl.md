@@ -77,6 +77,8 @@ zmieniane, poza własną funkcją zapisu gry.
   zaktualizuj UE4SS.
 
 ## Zmiany
+- **1.2.1**: raporty nigdy nie zawierają imion znajomych ze Steam; dziennik raportu zachowuje ostatnie wiersze przed
+  awarią; w dziennikach i raportach widać wersję gry i moda.
 - **1.2.0**: sprawdzone na wersji gry v1.4.1.22327 (szybki zapis / wczytanie, kamper wraca na miejsce z dokładnością
   do centymetrów). Raporty błędów i awarii, żeby szybciej naprawiać problemy (`send_reports = false` w `config.lua`
   wyłącza; bez danych osobowych). Nowa licencja: wszelkie prawa zastrzeżone, pobieranie tylko z GitHuba i Nexus Mods.
