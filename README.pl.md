@@ -77,6 +77,7 @@ zmieniane, poza własną funkcją zapisu gry.
   zaktualizuj UE4SS.
 
 ## Zmiany
+- **1.2.3**: poprawka awarii: pętla moda i klawisze działają teraz tylko w wątku gry (asynchroniczna pętla, opóźnienia i skróty UE4SS uruchamiały nasz Lua w innych wątkach jednocześnie — prawdopodobna przyczyna awarii w UE4SS u części graczy).
 - **1.2.2**: stabilniej po przegranej lub zmianie poziomu w trakcie szybkiego wczytywania (mod nie trzyma już graczy ze starego poziomu); raporty błędów zawierają listę innych modów UE4SS, by odróżnić awarie z cudzego moda.
 - **1.2.1**: raporty nigdy nie zawierają imion znajomych ze Steam; dziennik raportu zachowuje ostatnie wiersze przed
   awarią; w dziennikach i raportach widać wersję gry i moda.

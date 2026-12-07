@@ -74,6 +74,7 @@ changed, except by the game's own save function.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 
 ## Changes
+- **1.2.3**: crash fix: the mod's loop and keys now run only on the game's own thread (UE4SS's async loop, delays and key binds ran our Lua on other threads at the same time - the likely cause of the crashes inside UE4SS some players had).
 - **1.2.2**: steadier after a game over or a level change during a quick load (the mod no longer keeps players from an old level); error reports list the other UE4SS mods you run, so crashes from another mod are told apart.
 - **1.2.1**: reports never carry your Steam friends' names; the report log keeps its last lines before a crash; logs and
   reports show the game build and the mod version.
