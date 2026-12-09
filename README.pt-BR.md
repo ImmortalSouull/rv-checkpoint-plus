@@ -25,6 +25,7 @@ O RV Checkpoint+ adiciona:
 | **F7** | **Recuperar trailer.** Capotou, atolou ou caiu através do mundo? O primeiro aperto o solta. Um segundo em poucos segundos o coloca sobre as rodas no último lugar seguro. |
 | **F6** | **Desatolar.** Coloca você ao lado da porta do trailer. **Shift+F6** traz todos os jogadores para o trailer. |
 | (auto) | **Os reparos são salvos** alguns segundos depois de consertar o trailer, então recarregar não os desfaz mais. |
+| (auto) | **Até 8 jogadores.** O anfitrião pode deixar entrar até 8 jogadores em vez dos 4 do jogo (`max_players` no `config.lua`). |
 
 Mais detalhes:
 - **O fim de jogo mantém seu salvamento rápido.** Quando o trailer é destruído, o jogo reinicia e o mod coloca o trailer
@@ -50,7 +51,7 @@ jogo; ao apertar F5 aparece uma mensagem.
 3. Inicie o jogo.
 
 As configurações ficam em `RVCheckpointPlus\Scripts\config.lua`: teclas, salvamento automático após reparo, salvamento
-automático por tempo e duração das mensagens na tela.
+automático por tempo, backups, limite de jogadores (`max_players`) e duração das mensagens na tela.
 
 ## Multijogador
 - Só o **anfitrião** precisa do mod. Neste jogo os saves e checkpoints são do anfitrião. Jogadores sem o mod podem entrar.
@@ -59,12 +60,27 @@ automático por tempo e duração das mensagens na tela.
 - Testado em cooperativo como anfitrião + um amigo (duas cópias do jogo). O amigo também pode ter o mod: o F6 dele funciona
   e as teclas do anfitrião só avisam.
 
+### Mais de 4 jogadores (1.3.0)
+- O mod do anfitrião aumenta o limite de jogadores do jogo de 4 para **8** (`max_players = 8` no `config.lua`, qualquer
+  valor de 4 a 8; 4 = o limite do próprio jogo). Só o anfitrião precisa do mod; os amigos entram do jeito normal.
+- **Entrar por IP:** testado com 2, 4, 5, 6, 7 e 8 jogadores (um PC, 8 cópias do jogo): todos entram, recebem um
+  personagem e veem todos os outros; um 9º jogador recebe "server full".
+- **Sessões da Steam:** o lobby da Steam realmente cresce para 8 vagas (conferido no próprio lobby). Entrar numa sessão
+  da Steam com 5 ou mais contas Steam diferentes ainda não pôde ser testado em um só PC.
+- **Sessões da Epic (EOS):** o jogo envia o mesmo novo tamanho para a sessão, mas isso não foi testado.
+- O trailer tem 7 assentos (motorista + 6). Depois de recarregar, o jogo senta as pessoas nos 6 assentos de passageiro;
+  com 7 ou 8 jogadores, os outros ficam em pé. Quem está em pé lá dentro vai junto quando o trailer anda, como no jogo
+  normal (conferido em baixa velocidade).
+- Salvamento rápido / carregamento rápido, F8 (checkpoint anterior) e F6 / Shift+F6 funcionam com até 8 jogadores: cada
+  um volta ao seu lugar, e dois jogadores nunca são colocados no mesmo lugar.
+
 ## Desinstalar
 Apague `ue4ss\Mods\RVCheckpointPlus`. Os salvamentos rápidos ficam na pasta `saves` dele. Seus saves normais nunca são
 alterados, exceto pela função de salvar do próprio jogo.
 
 ## Compatibilidade
 - Testado na versão do jogo **v1.4.1.22327** (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
+- Outros mods que mudam o limite de jogadores: o RV Checkpoint+ só aumenta o limite, nunca o diminui.
 - Não substitui arquivos do jogo nem usa mods pak. Se parar de funcionar após uma atualização, atualize primeiro o UE4SS.
 
 ## Mudanças

@@ -26,6 +26,7 @@ RV Checkpoint+ adds:
 | **F7** | **Recover RV.** Flipped, stuck, or fell through the world? The first press lifts it free. A second press within a few seconds puts it back on its wheels at the last safe spot. |
 | **F6** | **Unstuck.** Puts you next to the RV door. **Shift+F6** brings every player to the RV. |
 | (auto) | **Repairs are saved** a few seconds after the RV gets repaired, so a reload no longer undoes them. |
+| (auto) | **Up to 8 players.** The host can let up to 8 players join instead of the game's 4 (`max_players` in `config.lua`). |
 
 More details:
 - **Game over keeps your quick save.** When the RV is destroyed, the game restarts and the mod puts the RV and
@@ -52,8 +53,8 @@ the right places. Start the game; a message appears on screen when you press F5.
 2. Copy the `RVCheckpointPlus` folder into `...\Win64\ue4ss\Mods\`. It already contains `enabled.txt`.
 3. Start the game.
 
-Settings live in `RVCheckpointPlus\Scripts\config.lua`: keys, auto-save after repair, a timed auto-save, and
-on-screen message length.
+Settings live in `RVCheckpointPlus\Scripts\config.lua`: keys, auto-save after repair, a timed auto-save, backups,
+the player limit (`max_players`) and on-screen message length.
 
 ## Multiplayer
 - Only the **host** needs the mod. Saves and checkpoints belong to the host in this game. Players without the
@@ -65,15 +66,33 @@ on-screen message length.
 - Tested in co-op as host + one friend (two game copies): quick save/load near and far from the checkpoint, F7, F6,
   Shift+F6, backups, game over. The friend may have the mod too: their F6 works, host-only keys just say so.
 
+### More than 4 players (1.3.0)
+- The host's mod raises the game's player limit from 4 to **8** (`max_players = 8` in `config.lua`, anything from 4
+  to 8; 4 = the game's own limit). Only the host needs the mod; friends join the normal way.
+- **Join by IP:** tested with 2, 4, 5, 6, 7 and 8 players (one PC, 8 game copies): everyone joins, gets a character
+  and sees everyone else; a 9th player gets "server full".
+- **Steam sessions:** the Steam lobby really grows to 8 slots (checked on the lobby itself). Joining a Steam session
+  with 5+ different Steam accounts could not be tested on one PC yet.
+- **Epic (EOS) sessions:** the game sends the same new size to the session, but this was not tested.
+- The RV has 7 seats (driver + 6). After a reload the game seats people in the 6 passenger seats; with 7 or 8 players
+  the others stand. Someone standing inside rides along when the RV moves, like in the normal game (checked at low
+  speed).
+- Quick save / quick load, F8 (earlier checkpoint) and F6 / Shift+F6 work with up to 8 players: everybody comes back
+  to their own spot, and no two players are ever put on the same spot.
+
 ## Uninstall
 Delete `ue4ss\Mods\RVCheckpointPlus`. Quick saves live in its `saves` folder. Your normal game saves are never
 changed, except by the game's own save function.
 
 ## Compatibility
 - Tested on game version **v1.4.1.22327** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
+- Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 
 ## Changes
+- **1.3.0**: up to **8 players** (host only, `max_players` in `config.lua`; tested over IP with 2-8 players, Steam lobby
+  grows to 8). Loading a quick save with many players: nobody is put on someone else's spot, and players who stood
+  outside the RV come back onto the ground instead of onto a part of the RV.
 - **1.2.3**: crash fix: the mod's loop and keys now run only on the game's own thread (UE4SS's async loop, delays and key binds ran our Lua on other threads at the same time - the likely cause of the crashes inside UE4SS some players had).
 - **1.2.2**: steadier after a game over or a level change during a quick load (the mod no longer keeps players from an old level); error reports list the other UE4SS mods you run, so crashes from another mod are told apart.
 - **1.2.1**: reports never carry your Steam friends' names; the report log keeps its last lines before a crash; logs and

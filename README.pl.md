@@ -27,6 +27,7 @@ RV Checkpoint+ dodaje:
 | **F7** | **Ratuj kampera.** Przewrócony, zakleszczony albo wpadł pod świat? Pierwsze naciśnięcie go uwalnia. Drugie w ciągu kilku sekund stawia go z powrotem na koła w ostatnim bezpiecznym miejscu. |
 | **F6** | **Odblokuj.** Stawia Cię przy drzwiach kampera. **Shift+F6** sprowadza do kampera wszystkich graczy. |
 | (auto) | **Naprawy są zapisywane** kilka sekund po naprawie kampera, więc wczytanie już ich nie cofa. |
+| (auto) | **Do 8 graczy.** Host może wpuścić do gry do 8 graczy zamiast standardowych 4 (`max_players` w `config.lua`). |
 
 Więcej szczegółów:
 - **Koniec gry zachowuje szybki zapis.** Gdy kamper zostanie zniszczony, gra startuje od nowa, a mod ustawia kampera
@@ -54,7 +55,7 @@ miejscach. Uruchom grę; po naciśnięciu F5 na ekranie pojawi się komunikat.
 3. Uruchom grę.
 
 Ustawienia są w `RVCheckpointPlus\Scripts\config.lua`: klawisze, automatyczny zapis po naprawie, zapis co określony
-czas i długość komunikatów na ekranie.
+czas, kopie zapasowe, limit graczy (`max_players`) i długość komunikatów na ekranie.
 
 ## Gra wieloosobowa
 - Mod potrzebny jest tylko **hostowi**. W tej grze zapisy i punkty kontrolne należą do hosta. Gracze bez moda mogą
@@ -67,16 +68,33 @@ czas i długość komunikatów na ekranie.
   kontrolnego, F7, F6, Shift+F6, kopie zapasowe, game over. Znajomy też może mieć mod: jego F6 działa, a klawisze
   hosta tylko informują, że są dla hosta.
 
+### Więcej niż 4 graczy (1.3.0)
+- Mod hosta podnosi limit graczy w grze z 4 do **8** (`max_players = 8` w `config.lua`, dowolna wartość od 4
+  do 8; 4 = własny limit gry). Mod potrzebny jest tylko hostowi; znajomi dołączają normalnie.
+- **Dołączanie przez IP:** sprawdzone z 2, 4, 5, 6, 7 i 8 graczami (jeden komputer, 8 kopii gry): wszyscy dołączają,
+  dostają postać i widzą pozostałych; 9. gracz dostaje "server full".
+- **Sesje Steam:** lobby Steam naprawdę rośnie do 8 miejsc (sprawdzone na samym lobby). Dołączenia do sesji Steam
+  z 5+ różnych kont Steam nie dało się jeszcze sprawdzić na jednym komputerze.
+- **Sesje Epic (EOS):** gra przekazuje sesji ten sam nowy rozmiar, ale nie zostało to przetestowane.
+- Kamper ma 7 miejsc (kierowca + 6). Po wczytaniu gra sadza ludzi na 6 miejscach pasażerów; przy 7 lub 8 graczach
+  pozostali stoją. Kto stoi w środku, jedzie razem z kamperem, jak w zwykłej grze (sprawdzone przy małej prędkości).
+- Szybki zapis / wczytanie, F8 (wcześniejszy punkt kontrolny) oraz F6 / Shift+F6 działają przy maksymalnie 8 graczach:
+  każdy wraca na swoje miejsce i dwóch graczy nigdy nie trafia w to samo miejsce.
+
 ## Odinstalowanie
 Usuń `ue4ss\Mods\RVCheckpointPlus`. Szybkie zapisy są w jego folderze `saves`. Twoje zwykłe zapisy gry nigdy nie są
 zmieniane, poza własną funkcją zapisu gry.
 
 ## Zgodność
 - Sprawdzone na wersji gry **v1.4.1.22327** (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
+- Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 - Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw
   zaktualizuj UE4SS.
 
 ## Zmiany
+- **1.3.0**: do **8 graczy** (tylko host, `max_players` w `config.lua`; sprawdzone przez IP z 2–8 graczami, lobby
+  Steam rośnie do 8). Wczytanie szybkiego zapisu przy wielu graczach: nikt nie trafia na cudze miejsce, a gracze,
+  którzy stali poza kamperem, wracają na ziemię zamiast na jakąś część kampera.
 - **1.2.3**: poprawka awarii: pętla moda i klawisze działają teraz tylko w wątku gry (asynchroniczna pętla, opóźnienia i skróty UE4SS uruchamiały nasz Lua w innych wątkach jednocześnie — prawdopodobna przyczyna awarii w UE4SS u części graczy).
 - **1.2.2**: stabilniej po przegranej lub zmianie poziomu w trakcie szybkiego wczytywania (mod nie trzyma już graczy ze starego poziomu); raporty błędów zawierają listę innych modów UE4SS, by odróżnić awarie z cudzego moda.
 - **1.2.1**: raporty nigdy nie zawierają imion znajomych ze Steam; dziennik raportu zachowuje ostatnie wiersze przed

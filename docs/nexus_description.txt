@@ -11,6 +11,7 @@ RV Checkpoint+ adds:
 [*][b]F7[/b] — [b]Recover RV.[/b] Flipped, stuck, or fell through the world? The first press lifts it free. A second press within a few seconds puts it back on its wheels at the last safe spot.
 [*][b]F6[/b] — [b]Unstuck.[/b] Puts you next to the RV door. [b]Shift+F6[/b] brings every player to the RV.
 [*][b](auto)[/b] — [b]Repairs are saved[/b] a few seconds after the RV gets repaired, so a reload no longer undoes them.
+[*][b](auto)[/b] — [b]Up to 8 players.[/b] The host can let up to 8 players join instead of the game's 4 ([font=Courier New]max_players[/font] in [font=Courier New]config.lua[/font]).
 [/list]
 
 More details:
@@ -34,7 +35,7 @@ The mod runs on [b]UE4SS[/b]. Without it nothing happens at all, and Vortex does
 [*]Start the game.
 [/list]
 
-Settings live in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: keys, auto-save after repair, a timed auto-save, and on-screen message length.
+Settings live in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: keys, auto-save after repair, a timed auto-save, backups, the player limit ([font=Courier New]max_players[/font]) and on-screen message length.
 
 [size=4][b][color=#c0473a]Multiplayer[/color][/b][/size]
 [list]
@@ -44,17 +45,29 @@ Settings live in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: k
 [*]Tested in co-op as host + one friend (two game copies): quick save/load near and far from the checkpoint, F7, F6, Shift+F6, backups, game over. The friend may have the mod too: their F6 works, host-only keys just say so.
 [/list]
 
+[size=3][b][color=#c0473a]More than 4 players (1.3.0)[/color][/b][/size]
+[list]
+[*]The host's mod raises the game's player limit from 4 to [b]8[/b] ([font=Courier New]max_players = 8[/font] in [font=Courier New]config.lua[/font], anything from 4 to 8; 4 = the game's own limit). Only the host needs the mod; friends join the normal way.
+[*][b]Join by IP:[/b] tested with 2, 4, 5, 6, 7 and 8 players (one PC, 8 game copies): everyone joins, gets a character and sees everyone else; a 9th player gets "server full".
+[*][b]Steam sessions:[/b] the Steam lobby really grows to 8 slots (checked on the lobby itself). Joining a Steam session with 5+ different Steam accounts could not be tested on one PC yet.
+[*][b]Epic (EOS) sessions:[/b] the game sends the same new size to the session, but this was not tested.
+[*]The RV has 7 seats (driver + 6). After a reload the game seats people in the 6 passenger seats; with 7 or 8 players the others stand. Someone standing inside rides along when the RV moves, like in the normal game (checked at low speed).
+[*]Quick save / quick load, F8 (earlier checkpoint) and F6 / Shift+F6 work with up to 8 players: everybody comes back to their own spot, and no two players are ever put on the same spot.
+[/list]
+
 [size=4][b][color=#c0473a]Uninstall[/color][/b][/size]
 Delete [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Quick saves live in its [font=Courier New]saves[/font] folder. Your normal game saves are never changed, except by the game's own save function.
 
 [size=4][b][color=#c0473a]Compatibility[/color][/b][/size]
 [list]
 [*]Tested on game version [b]v1.4.1.22327[/b] (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 [*]It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 [/list]
 
 [size=4][b][color=#c0473a]Changes[/color][/b][/size]
 [list]
+[*][b]1.3.0[/b]: up to [b]8 players[/b] (host only, [font=Courier New]max_players[/font] in [font=Courier New]config.lua[/font]; tested over IP with 2-8 players, Steam lobby grows to 8). Loading a quick save with many players: nobody is put on someone else's spot, and players who stood outside the RV come back onto the ground instead of onto a part of the RV.
 [*][b]1.2.3[/b]: crash fix: the mod's loop and keys now run only on the game's own thread (UE4SS's async loop, delays and key binds ran our Lua on other threads at the same time - the likely cause of the crashes inside UE4SS some players had).
 [*][b]1.2.2[/b]: steadier after a game over or a level change during a quick load (the mod no longer keeps players from an old level); error reports list the other UE4SS mods you run, so crashes from another mod are told apart.
 [*][b]1.2.1[/b]: reports never carry your Steam friends' names; the report log keeps its last lines before a crash; logs and reports show the game build and the mod version.
@@ -87,6 +100,7 @@ RV Checkpoint+ добавляет:
 [*][b]F7[/b] — [b]Вытащить RV.[/b] Перевернулся, застрял или провалился сквозь мир? Первое нажатие приподнимает его. Второе нажатие в течение нескольких секунд ставит его на колёса в последнем безопасном месте.
 [*][b]F6[/b] — [b]Выбраться.[/b] Перемещает вас к двери RV. [b]Shift+F6[/b] собирает у RV всех игроков.
 [*][b](авто)[/b] — [b]Ремонт сохраняется[/b] через пару секунд после починки RV, так что загрузка больше его не отменяет.
+[*][b](авто)[/b] — [b]До 8 игроков.[/b] Хост может пустить в игру до 8 игроков вместо стандартных 4 ([font=Courier New]max_players[/font] в [font=Courier New]config.lua[/font]).
 [/list]
 
 Подробнее:
@@ -110,7 +124,7 @@ RV Checkpoint+ добавляет:
 [*]Запустите игру.
 [/list]
 
-Настройки лежат в [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: клавиши, автосохранение после ремонта, автосохранение по таймеру и длительность сообщений на экране.
+Настройки лежат в [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: клавиши, автосохранение после ремонта, автосохранение по таймеру, бэкапы, лимит игроков ([font=Courier New]max_players[/font]) и длительность сообщений на экране.
 
 [size=4][b][color=#c0473a]Мультиплеер[/color][/b][/size]
 [list]
@@ -120,17 +134,29 @@ RV Checkpoint+ добавляет:
 [*]Проверено в коопе: хост + один друг (две копии игры): быстрое сохранение/загрузка рядом с чекпоинтом и далеко от него, F7, F6, Shift+F6, бэкапы, game over. У друга мод тоже может стоять: его F6 работает, а клавиши хоста просто сообщают, что они только для хоста.
 [/list]
 
+[size=3][b][color=#c0473a]Больше 4 игроков (1.3.0)[/color][/b][/size]
+[list]
+[*]Мод хоста поднимает лимит игроков в игре с 4 до [b]8[/b] ([font=Courier New]max_players = 8[/font] в [font=Courier New]config.lua[/font], любое значение от 4 до 8; 4 — собственный лимит игры). Мод нужен только хосту; друзья подключаются как обычно.
+[*][b]Подключение по IP:[/b] проверено с 2, 4, 5, 6, 7 и 8 игроками (один ПК, 8 копий игры): все подключаются, получают персонажа и видят всех остальных; 9-й игрок получает "server full".
+[*][b]Сессии Steam:[/b] лобби Steam действительно увеличивается до 8 мест (проверено на самом лобби). Подключение к сессии Steam с 5+ разных аккаунтов Steam на одном ПК пока проверить не удалось.
+[*][b]Сессии Epic (EOS):[/b] игра передаёт сессии тот же новый размер, но это не проверялось.
+[*]В RV 7 мест (водитель + 6). После загрузки игра рассаживает людей по 6 пассажирским местам; при 7 или 8 игроках остальные стоят. Кто стоит внутри, едет вместе с RV, как и в обычной игре (проверено на малой скорости).
+[*]Быстрое сохранение / загрузка, F8 (более ранний чекпоинт) и F6 / Shift+F6 работают при числе игроков до 8: каждый возвращается на своё место, и двое игроков никогда не оказываются на одном месте.
+[/list]
+
 [size=4][b][color=#c0473a]Удаление[/color][/b][/size]
 Удалите папку [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Быстрые сохранения лежат в её папке [font=Courier New]saves[/font]. Обычные сохранения игры мод не меняет: их записывает только сама игра своей функцией сохранения.
 
 [size=4][b][color=#c0473a]Совместимость[/color][/b][/size]
 [list]
 [*]Проверено на версии игры [b]v1.4.1.22327[/b] (UE 5.6) с UE4SS v3.0.1-1218, карта Mabutts Valley.
+[*]Другие моды, меняющие лимит игроков: RV Checkpoint+ только поднимает лимит и никогда его не снижает.
 [*]Мод не заменяет файлы игры и не использует pak-моды. Если после обновления игры он перестал работать, сначала обновите UE4SS.
 [/list]
 
 [size=4][b][color=#c0473a]Изменения[/color][/b][/size]
 [list]
+[*][b]1.3.0[/b]: до [b]8 игроков[/b] (только у хоста, [font=Courier New]max_players[/font] в [font=Courier New]config.lua[/font]; проверено по IP с 2–8 игроками, лобби Steam вырастает до 8). Загрузка быстрого сохранения при большом числе игроков: мод никого не ставит на чужое место, а игроки, стоявшие снаружи RV, возвращаются на землю, а не на какую-нибудь часть RV.
 [*][b]1.2.3[/b]: исправление вылетов: цикл мода и клавиши теперь работают только в игровом потоке (асинхронный цикл, задержки и привязки клавиш UE4SS запускали наш Lua в других потоках одновременно — вероятная причина вылетов внутри UE4SS у некоторых игроков).
 [*][b]1.2.2[/b]: стабильнее после проигрыша или смены уровня во время быстрой загрузки (мод больше не держит игроков со старого уровня); в отчёты об ошибках попадает список других модов UE4SS, чтобы отличать вылеты из-за чужого мода.
 [*][b]1.2.1[/b]: в отчёты больше не попадают имена друзей из Steam; лог отчёта сохраняет последние строки перед вылетом; в логах и отчётах видны сборка игры и версия мода.
@@ -164,6 +190,7 @@ RV Checkpoint+ dodaje:
 [*][b]F7[/b] — [b]Ratuj kampera.[/b] Przewrócony, zakleszczony albo wpadł pod świat? Pierwsze naciśnięcie go uwalnia. Drugie w ciągu kilku sekund stawia go z powrotem na koła w ostatnim bezpiecznym miejscu.
 [*][b]F6[/b] — [b]Odblokuj.[/b] Stawia Cię przy drzwiach kampera. [b]Shift+F6[/b] sprowadza do kampera wszystkich graczy.
 [*][b](auto)[/b] — [b]Naprawy są zapisywane[/b] kilka sekund po naprawie kampera, więc wczytanie już ich nie cofa.
+[*][b](auto)[/b] — [b]Do 8 graczy.[/b] Host może wpuścić do gry do 8 graczy zamiast standardowych 4 ([font=Courier New]max_players[/font] w [font=Courier New]config.lua[/font]).
 [/list]
 
 Więcej szczegółów:
@@ -187,7 +214,7 @@ Mod działa na [b]UE4SS[/b]. Bez niego nic się nie dzieje, a Vortex nie instalu
 [*]Uruchom grę.
 [/list]
 
-Ustawienia są w [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: klawisze, automatyczny zapis po naprawie, zapis co określony czas i długość komunikatów na ekranie.
+Ustawienia są w [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: klawisze, automatyczny zapis po naprawie, zapis co określony czas, kopie zapasowe, limit graczy ([font=Courier New]max_players[/font]) i długość komunikatów na ekranie.
 
 [size=4][b][color=#c0473a]Gra wieloosobowa[/color][/b][/size]
 [list]
@@ -197,17 +224,29 @@ Ustawienia są w [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: k
 [*]Sprawdzone w kooperacji: host + jeden znajomy (dwie kopie gry): szybki zapis/wczytanie blisko i daleko od punktu kontrolnego, F7, F6, Shift+F6, kopie zapasowe, game over. Znajomy też może mieć mod: jego F6 działa, a klawisze hosta tylko informują, że są dla hosta.
 [/list]
 
+[size=3][b][color=#c0473a]Więcej niż 4 graczy (1.3.0)[/color][/b][/size]
+[list]
+[*]Mod hosta podnosi limit graczy w grze z 4 do [b]8[/b] ([font=Courier New]max_players = 8[/font] w [font=Courier New]config.lua[/font], dowolna wartość od 4 do 8; 4 = własny limit gry). Mod potrzebny jest tylko hostowi; znajomi dołączają normalnie.
+[*][b]Dołączanie przez IP:[/b] sprawdzone z 2, 4, 5, 6, 7 i 8 graczami (jeden komputer, 8 kopii gry): wszyscy dołączają, dostają postać i widzą pozostałych; 9. gracz dostaje "server full".
+[*][b]Sesje Steam:[/b] lobby Steam naprawdę rośnie do 8 miejsc (sprawdzone na samym lobby). Dołączenia do sesji Steam z 5+ różnych kont Steam nie dało się jeszcze sprawdzić na jednym komputerze.
+[*][b]Sesje Epic (EOS):[/b] gra przekazuje sesji ten sam nowy rozmiar, ale nie zostało to przetestowane.
+[*]Kamper ma 7 miejsc (kierowca + 6). Po wczytaniu gra sadza ludzi na 6 miejscach pasażerów; przy 7 lub 8 graczach pozostali stoją. Kto stoi w środku, jedzie razem z kamperem, jak w zwykłej grze (sprawdzone przy małej prędkości).
+[*]Szybki zapis / wczytanie, F8 (wcześniejszy punkt kontrolny) oraz F6 / Shift+F6 działają przy maksymalnie 8 graczach: każdy wraca na swoje miejsce i dwóch graczy nigdy nie trafia w to samo miejsce.
+[/list]
+
 [size=4][b][color=#c0473a]Odinstalowanie[/color][/b][/size]
 Usuń [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Szybkie zapisy są w jego folderze [font=Courier New]saves[/font]. Twoje zwykłe zapisy gry nigdy nie są zmieniane, poza własną funkcją zapisu gry.
 
 [size=4][b][color=#c0473a]Zgodność[/color][/b][/size]
 [list]
 [*]Sprawdzone na wersji gry [b]v1.4.1.22327[/b] (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 [*]Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw zaktualizuj UE4SS.
 [/list]
 
 [size=4][b][color=#c0473a]Zmiany[/color][/b][/size]
 [list]
+[*][b]1.3.0[/b]: do [b]8 graczy[/b] (tylko host, [font=Courier New]max_players[/font] w [font=Courier New]config.lua[/font]; sprawdzone przez IP z 2–8 graczami, lobby Steam rośnie do 8). Wczytanie szybkiego zapisu przy wielu graczach: nikt nie trafia na cudze miejsce, a gracze, którzy stali poza kamperem, wracają na ziemię zamiast na jakąś część kampera.
 [*][b]1.2.3[/b]: poprawka awarii: pętla moda i klawisze działają teraz tylko w wątku gry (asynchroniczna pętla, opóźnienia i skróty UE4SS uruchamiały nasz Lua w innych wątkach jednocześnie — prawdopodobna przyczyna awarii w UE4SS u części graczy).
 [*][b]1.2.2[/b]: stabilniej po przegranej lub zmianie poziomu w trakcie szybkiego wczytywania (mod nie trzyma już graczy ze starego poziomu); raporty błędów zawierają listę innych modów UE4SS, by odróżnić awarie z cudzego moda.
 [*][b]1.2.1[/b]: raporty nigdy nie zawierają imion znajomych ze Steam; dziennik raportu zachowuje ostatnie wiersze przed awarią; w dziennikach i raportach widać wersję gry i moda.
@@ -243,6 +282,7 @@ RV Checkpoint+ fügt hinzu:
 [*][b]F7[/b] — [b]Wohnmobil bergen.[/b] Umgekippt, festgefahren oder durch die Welt gefallen? Der erste Druck hebt es frei. Ein zweiter Druck innerhalb weniger Sekunden stellt es an der letzten sicheren Stelle auf die Räder.
 [*][b]F6[/b] — [b]Befreien.[/b] Setzt dich neben die Tür des Wohnmobils. [b]Umschalt+F6[/b] holt alle Spieler zum Wohnmobil.
 [*][b](auto)[/b] — [b]Reparaturen werden gespeichert[/b], ein paar Sekunden nachdem das Wohnmobil repariert wurde, sodass ein Neuladen sie nicht rückgängig macht.
+[*][b](auto)[/b] — [b]Bis zu 8 Spieler.[/b] Der Host kann bis zu 8 Spieler beitreten lassen statt der 4 des Spiels ([font=Courier New]max_players[/font] in [font=Courier New]config.lua[/font]).
 [/list]
 
 Mehr Details:
@@ -266,7 +306,7 @@ Die Mod läuft mit [b]UE4SS[/b]. Ohne UE4SS passiert gar nichts, und Vortex inst
 [*]Spiel starten.
 [/list]
 
-Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: Tasten, Auto-Speichern nach Reparatur, zeitgesteuertes Auto-Speichern und Dauer der Bildschirmmeldungen.
+Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: Tasten, Auto-Speichern nach Reparatur, zeitgesteuertes Auto-Speichern, Sicherungen, Spielerlimit ([font=Courier New]max_players[/font]) und Dauer der Bildschirmmeldungen.
 
 [size=4][b][color=#c0473a]Mehrspieler[/color][/b][/size]
 [list]
@@ -276,12 +316,23 @@ Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/f
 [*]Im Koop getestet mit Host + einem Freund (zwei Spielkopien). Der Freund darf die Mod auch haben: Sein F6 funktioniert, Host-Tasten sagen ihm nur, dass sie dem Host gehören.
 [/list]
 
+[size=3][b][color=#c0473a]Mehr als 4 Spieler (1.3.0)[/color][/b][/size]
+[list]
+[*]Die Mod des Hosts hebt das Spielerlimit des Spiels von 4 auf [b]8[/b] an ([font=Courier New]max_players = 8[/font] in [font=Courier New]config.lua[/font], jeder Wert von 4 bis 8; 4 = das eigene Limit des Spiels). Nur der Host braucht die Mod; Freunde treten ganz normal bei.
+[*][b]Beitritt per IP:[/b] getestet mit 2, 4, 5, 6, 7 und 8 Spielern (ein PC, 8 Spielkopien): Alle treten bei, bekommen eine Spielfigur und sehen alle anderen; ein 9. Spieler bekommt "server full".
+[*][b]Steam-Sitzungen:[/b] Die Steam-Lobby wächst wirklich auf 8 Plätze (an der Lobby selbst geprüft). Der Beitritt zu einer Steam-Sitzung mit 5+ verschiedenen Steam-Konten ließ sich auf einem PC noch nicht testen.
+[*][b]Epic-Sitzungen (EOS):[/b] Das Spiel gibt dieselbe neue Größe an die Sitzung weiter, das wurde aber nicht getestet.
+[*]Das Wohnmobil hat 7 Sitze (Fahrer + 6). Nach dem Laden setzt das Spiel alle auf die 6 Passagiersitze; bei 7 oder 8 Spielern stehen die übrigen. Wer drinnen steht, fährt mit, wenn sich das Wohnmobil bewegt, wie im normalen Spiel (bei niedriger Geschwindigkeit geprüft).
+[*]Schnellspeichern / Schnellladen, F8 (früherer Checkpoint) und F6 / Umschalt+F6 funktionieren mit bis zu 8 Spielern: Jeder kommt an seine eigene Stelle zurück, und nie landen zwei Spieler auf derselben Stelle.
+[/list]
+
 [size=4][b][color=#c0473a]Deinstallieren[/color][/b][/size]
 [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font] löschen. Schnellspeicherstände liegen in dessen Ordner [font=Courier New]saves[/font]. Deine normalen Spielstände werden nie verändert, außer durch die Speicherfunktion des Spiels selbst.
 
 [size=4][b][color=#c0473a]Kompatibilität[/color][/b][/size]
 [list]
 [*]Getestet mit Spielversion [b]v1.4.1.22327[/b] (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 [*]Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
 [/list]
 
@@ -313,6 +364,7 @@ RV Checkpoint+ añade:
 [*][b]F7[/b] — [b]Rescatar autocaravana.[/b] ¿Volcada, atascada o caída a través del mundo? La primera pulsación la libera. Una segunda en pocos segundos la pone sobre sus ruedas en el último lugar seguro.
 [*][b]F6[/b] — [b]Desatascar.[/b] Te pone junto a la puerta de la autocaravana. [b]Mayús+F6[/b] lleva a todos los jugadores a la autocaravana.
 [*][b](auto)[/b] — [b]Las reparaciones se guardan[/b] unos segundos después de reparar la autocaravana, así que recargar ya no las deshace.
+[*][b](auto)[/b] — [b]Hasta 8 jugadores.[/b] El anfitrión puede dejar entrar hasta 8 jugadores en vez de los 4 del juego ([font=Courier New]max_players[/font] en [font=Courier New]config.lua[/font]).
 [/list]
 
 Más detalles:
@@ -336,7 +388,7 @@ El mod funciona con [b]UE4SS[/b]. Sin él no pasa nada, y Vortex no instala UE4S
 [*]Inicia el juego.
 [/list]
 
-Los ajustes están en [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, guardado automático tras reparar, guardado automático por tiempo y duración de los mensajes en pantalla.
+Los ajustes están en [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, guardado automático tras reparar, guardado automático por tiempo, copias de seguridad, límite de jugadores ([font=Courier New]max_players[/font]) y duración de los mensajes en pantalla.
 
 [size=4][b][color=#c0473a]Multijugador[/color][/b][/size]
 [list]
@@ -346,12 +398,23 @@ Los ajustes están en [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/fon
 [*]Probado en cooperativo como anfitrión + un amigo (dos copias del juego). El amigo también puede tener el mod: su F6 funciona y las teclas del anfitrión solo le avisan.
 [/list]
 
+[size=3][b][color=#c0473a]Más de 4 jugadores (1.3.0)[/color][/b][/size]
+[list]
+[*]El mod del anfitrión sube el límite de jugadores del juego de 4 a [b]8[/b] ([font=Courier New]max_players = 8[/font] en [font=Courier New]config.lua[/font], cualquier valor de 4 a 8; 4 = el límite propio del juego). Solo el anfitrión necesita el mod; los amigos se unen como siempre.
+[*][b]Unirse por IP:[/b] probado con 2, 4, 5, 6, 7 y 8 jugadores (un PC, 8 copias del juego): todos entran, reciben un personaje y ven a los demás; un 9.º jugador recibe "server full".
+[*][b]Sesiones de Steam:[/b] el lobby de Steam crece de verdad a 8 plazas (comprobado en el propio lobby). Unirse a una sesión de Steam con 5 o más cuentas de Steam distintas aún no se ha podido probar en un solo PC.
+[*][b]Sesiones de Epic (EOS):[/b] el juego envía el mismo tamaño nuevo a la sesión, pero no se ha probado.
+[*]La autocaravana tiene 7 asientos (conductor + 6). Tras una recarga, el juego sienta a la gente en los 6 asientos de pasajero; con 7 u 8 jugadores, el resto va de pie. Quien va de pie dentro viaja con la autocaravana cuando se mueve, como en el juego normal (comprobado a baja velocidad).
+[*]Guardado rápido / carga rápida, F8 (punto de control anterior) y F6 / Mayús+F6 funcionan con hasta 8 jugadores: cada uno vuelve a su sitio y nunca se coloca a dos jugadores en el mismo lugar.
+[/list]
+
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 Borra [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Los guardados rápidos están en su carpeta [font=Courier New]saves[/font]. Tus partidas normales nunca se cambian, salvo por la función de guardado del propio juego.
 
 [size=4][b][color=#c0473a]Compatibilidad[/color][/b][/size]
 [list]
 [*]Probado con la versión del juego [b]v1.4.1.22327[/b] (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Otros mods que cambian el límite de jugadores: RV Checkpoint+ solo sube el límite, nunca lo baja.
 [*]No sustituye archivos del juego ni usa mods pak. Si deja de funcionar tras una actualización, actualiza primero UE4SS.
 [/list]
 
@@ -383,6 +446,7 @@ O RV Checkpoint+ adiciona:
 [*][b]F7[/b] — [b]Recuperar trailer.[/b] Capotou, atolou ou caiu através do mundo? O primeiro aperto o solta. Um segundo em poucos segundos o coloca sobre as rodas no último lugar seguro.
 [*][b]F6[/b] — [b]Desatolar.[/b] Coloca você ao lado da porta do trailer. [b]Shift+F6[/b] traz todos os jogadores para o trailer.
 [*][b](auto)[/b] — [b]Os reparos são salvos[/b] alguns segundos depois de consertar o trailer, então recarregar não os desfaz mais.
+[*][b](auto)[/b] — [b]Até 8 jogadores.[/b] O anfitrião pode deixar entrar até 8 jogadores em vez dos 4 do jogo ([font=Courier New]max_players[/font] no [font=Courier New]config.lua[/font]).
 [/list]
 
 Mais detalhes:
@@ -406,7 +470,7 @@ O mod roda com o [b]UE4SS[/b]. Sem ele nada acontece, e o Vortex não instala o 
 [*]Inicie o jogo.
 [/list]
 
-As configurações ficam em [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, salvamento automático após reparo, salvamento automático por tempo e duração das mensagens na tela.
+As configurações ficam em [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font]: teclas, salvamento automático após reparo, salvamento automático por tempo, backups, limite de jogadores ([font=Courier New]max_players[/font]) e duração das mensagens na tela.
 
 [size=4][b][color=#c0473a]Multijogador[/color][/b][/size]
 [list]
@@ -416,12 +480,23 @@ As configurações ficam em [font=Courier New]RVCheckpointPlus\Scripts\config.lu
 [*]Testado em cooperativo como anfitrião + um amigo (duas cópias do jogo). O amigo também pode ter o mod: o F6 dele funciona e as teclas do anfitrião só avisam.
 [/list]
 
+[size=3][b][color=#c0473a]Mais de 4 jogadores (1.3.0)[/color][/b][/size]
+[list]
+[*]O mod do anfitrião aumenta o limite de jogadores do jogo de 4 para [b]8[/b] ([font=Courier New]max_players = 8[/font] no [font=Courier New]config.lua[/font], qualquer valor de 4 a 8; 4 = o limite do próprio jogo). Só o anfitrião precisa do mod; os amigos entram do jeito normal.
+[*][b]Entrar por IP:[/b] testado com 2, 4, 5, 6, 7 e 8 jogadores (um PC, 8 cópias do jogo): todos entram, recebem um personagem e veem todos os outros; um 9º jogador recebe "server full".
+[*][b]Sessões da Steam:[/b] o lobby da Steam realmente cresce para 8 vagas (conferido no próprio lobby). Entrar numa sessão da Steam com 5 ou mais contas Steam diferentes ainda não pôde ser testado em um só PC.
+[*][b]Sessões da Epic (EOS):[/b] o jogo envia o mesmo novo tamanho para a sessão, mas isso não foi testado.
+[*]O trailer tem 7 assentos (motorista + 6). Depois de recarregar, o jogo senta as pessoas nos 6 assentos de passageiro; com 7 ou 8 jogadores, os outros ficam em pé. Quem está em pé lá dentro vai junto quando o trailer anda, como no jogo normal (conferido em baixa velocidade).
+[*]Salvamento rápido / carregamento rápido, F8 (checkpoint anterior) e F6 / Shift+F6 funcionam com até 8 jogadores: cada um volta ao seu lugar, e dois jogadores nunca são colocados no mesmo lugar.
+[/list]
+
 [size=4][b][color=#c0473a]Desinstalar[/color][/b][/size]
 Apague [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Os salvamentos rápidos ficam na pasta [font=Courier New]saves[/font] dele. Seus saves normais nunca são alterados, exceto pela função de salvar do próprio jogo.
 
 [size=4][b][color=#c0473a]Compatibilidade[/color][/b][/size]
 [list]
 [*]Testado na versão do jogo [b]v1.4.1.22327[/b] (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Outros mods que mudam o limite de jogadores: o RV Checkpoint+ só aumenta o limite, nunca o diminui.
 [*]Não substitui arquivos do jogo nem usa mods pak. Se parar de funcionar após uma atualização, atualize primeiro o UE4SS.
 [/list]
 
@@ -453,6 +528,7 @@ RV Checkpoint+ 增加了：
 [*][b]F7[/b] — [b]救援房车。[/b] 翻车、卡住或掉出世界？第一次按会把它抬出来。几秒内再按一次，会把它正着放回最后一个安全位置。
 [*][b]F6[/b] — [b]脱困。[/b] 把你放到房车门边。[b]Shift+F6[/b] 把所有玩家都带到房车旁。
 [*][b]（自动）[/b] — [b]修理会被保存[/b]：房车修好几秒后自动保存，读档不会再撤销修理。
+[*][b]（自动）[/b] — [b]最多 8 名玩家。[/b] 房主可以让最多 8 名玩家加入，而不是游戏默认的 4 名（[font=Courier New]config.lua[/font] 中的 [font=Courier New]max_players[/font]）。
 [/list]
 
 更多细节：
@@ -476,7 +552,7 @@ RV Checkpoint+ 增加了：
 [*]启动游戏。
 [/list]
 
-设置在 [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font] 中：按键、修理后自动存档、定时自动存档以及屏幕提示的显示时长。
+设置在 [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/font] 中：按键、修理后自动存档、定时自动存档、备份、玩家上限（[font=Courier New]max_players[/font]）以及屏幕提示的显示时长。
 
 [size=4][b][color=#c0473a]多人游戏[/color][/b][/size]
 [list]
@@ -486,12 +562,23 @@ RV Checkpoint+ 增加了：
 [*]已在合作中测试（房主 + 一位好友，两个游戏副本）。好友也可以安装模组：他的 F6 可用，房主专用按键只会提示他。
 [/list]
 
+[size=3][b][color=#c0473a]超过 4 名玩家（1.3.0）[/color][/b][/size]
+[list]
+[*]房主的模组会把游戏的玩家上限从 4 提高到 [b]8[/b]（[font=Courier New]config.lua[/font] 中的 [font=Courier New]max_players = 8[/font]，可设为 4 到 8；4 即游戏自身的上限）。只有房主需要安装模组，好友照常加入即可。
+[*][b]通过 IP 加入：[/b] 已用 2、4、5、6、7 和 8 名玩家测试（一台电脑，8 个游戏副本）：所有人都能加入、拿到角色并看到其他所有人；第 9 名玩家会收到 "server full"。
+[*][b]Steam 会话：[/b] Steam 大厅确实会扩大到 8 个位置（已在大厅本身上确认）。用 5 个以上不同的 Steam 账号加入 Steam 会话，目前还无法在一台电脑上测试。
+[*][b]Epic（EOS）会话：[/b] 游戏会把同样的新人数上限发送给会话，但尚未测试。
+[*]房车有 7 个座位（司机 + 6）。读档后游戏会让大家坐到 6 个乘客座位上；7 或 8 名玩家时，其余的人站着。站在车内的人会随房车一起移动，和原版游戏一样（已在低速下确认）。
+[*]快速存档 / 快速读档、F8（更早的检查点）以及 F6 / Shift+F6 在最多 8 名玩家时都能正常使用：每个人都会回到自己的位置，绝不会有两名玩家被放到同一个位置。
+[/list]
+
 [size=4][b][color=#c0473a]卸载[/color][/b][/size]
 删除 [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]。快速存档保存在它的 [font=Courier New]saves[/font] 文件夹里。你的普通存档除了游戏自身的存档功能外，永远不会被修改。
 
 [size=4][b][color=#c0473a]兼容性[/color][/b][/size]
 [list]
 [*]已在游戏版本 [b]v1.4.1.22327[/b]（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
+[*]其他修改玩家上限的模组：RV Checkpoint+ 只会提高上限，绝不会降低。
 [*]不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
 [/list]
 

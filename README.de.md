@@ -25,6 +25,7 @@ RV Checkpoint+ fügt hinzu:
 | **F7** | **Wohnmobil bergen.** Umgekippt, festgefahren oder durch die Welt gefallen? Der erste Druck hebt es frei. Ein zweiter Druck innerhalb weniger Sekunden stellt es an der letzten sicheren Stelle auf die Räder. |
 | **F6** | **Befreien.** Setzt dich neben die Tür des Wohnmobils. **Umschalt+F6** holt alle Spieler zum Wohnmobil. |
 | (auto) | **Reparaturen werden gespeichert**, ein paar Sekunden nachdem das Wohnmobil repariert wurde, sodass ein Neuladen sie nicht rückgängig macht. |
+| (auto) | **Bis zu 8 Spieler.** Der Host kann bis zu 8 Spieler beitreten lassen statt der 4 des Spiels (`max_players` in `config.lua`). |
 
 Mehr Details:
 - **Game Over behält deinen Schnellspeicherstand.** Wird das Wohnmobil zerstört, startet das Spiel neu und die Mod setzt
@@ -50,7 +51,7 @@ Stellen. Spiel starten; beim Druck auf F5 erscheint eine Meldung.
 3. Spiel starten.
 
 Einstellungen stehen in `RVCheckpointPlus\Scripts\config.lua`: Tasten, Auto-Speichern nach Reparatur, zeitgesteuertes
-Auto-Speichern und Dauer der Bildschirmmeldungen.
+Auto-Speichern, Sicherungen, Spielerlimit (`max_players`) und Dauer der Bildschirmmeldungen.
 
 ## Mehrspieler
 - Nur der **Host** braucht die Mod. Spielstände und Checkpoints gehören in diesem Spiel dem Host. Spieler ohne Mod können beitreten.
@@ -59,12 +60,27 @@ Auto-Speichern und Dauer der Bildschirmmeldungen.
 - Im Koop getestet mit Host + einem Freund (zwei Spielkopien). Der Freund darf die Mod auch haben: Sein F6 funktioniert,
   Host-Tasten sagen ihm nur, dass sie dem Host gehören.
 
+### Mehr als 4 Spieler (1.3.0)
+- Die Mod des Hosts hebt das Spielerlimit des Spiels von 4 auf **8** an (`max_players = 8` in `config.lua`, jeder Wert
+  von 4 bis 8; 4 = das eigene Limit des Spiels). Nur der Host braucht die Mod; Freunde treten ganz normal bei.
+- **Beitritt per IP:** getestet mit 2, 4, 5, 6, 7 und 8 Spielern (ein PC, 8 Spielkopien): Alle treten bei, bekommen
+  eine Spielfigur und sehen alle anderen; ein 9. Spieler bekommt "server full".
+- **Steam-Sitzungen:** Die Steam-Lobby wächst wirklich auf 8 Plätze (an der Lobby selbst geprüft). Der Beitritt zu einer
+  Steam-Sitzung mit 5+ verschiedenen Steam-Konten ließ sich auf einem PC noch nicht testen.
+- **Epic-Sitzungen (EOS):** Das Spiel gibt dieselbe neue Größe an die Sitzung weiter, das wurde aber nicht getestet.
+- Das Wohnmobil hat 7 Sitze (Fahrer + 6). Nach dem Laden setzt das Spiel alle auf die 6 Passagiersitze; bei 7 oder 8
+  Spielern stehen die übrigen. Wer drinnen steht, fährt mit, wenn sich das Wohnmobil bewegt, wie im normalen Spiel
+  (bei niedriger Geschwindigkeit geprüft).
+- Schnellspeichern / Schnellladen, F8 (früherer Checkpoint) und F6 / Umschalt+F6 funktionieren mit bis zu 8 Spielern:
+  Jeder kommt an seine eigene Stelle zurück, und nie landen zwei Spieler auf derselben Stelle.
+
 ## Deinstallieren
 `ue4ss\Mods\RVCheckpointPlus` löschen. Schnellspeicherstände liegen in dessen Ordner `saves`. Deine normalen Spielstände
 werden nie verändert, außer durch die Speicherfunktion des Spiels selbst.
 
 ## Kompatibilität
 - Getestet mit Spielversion **v1.4.1.22327** (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
+- Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 - Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
 
 ## Änderungen
