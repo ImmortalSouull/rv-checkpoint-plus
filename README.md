@@ -93,6 +93,10 @@ changed, except by the game's own save function.
   asks for and rename the second to `.off`. `dwmapi.dll` is UE4SS, which RV Checkpoint+ needs: keep that one.
 
 ## Changes
+- **1.3.3**: fix: with friends in the game, the host's keys (F5, F8, F9, Shift+F9, F6, F7) could stop working
+  after a level reload (quick load, checkpoint menu, backup, game over) and stayed dead until the next reload.
+  The mod now always reads the keys from the host's own player. Checked with real key presses on game
+  v1.5.0.23622 with 1, 2, 4 and 8 players, several reloads in a row.
 - **1.3.2**: crash reports now name other mods' DLL loaders that show up in the crash (for example `version.dll` /
   `winmm.dll` next to the game), so a crash caused by another mod's loader is told apart from this mod's. New tip
   under Compatibility for a crash right at start. Checked on game v1.5.0.23622 with 1 and 2 players.

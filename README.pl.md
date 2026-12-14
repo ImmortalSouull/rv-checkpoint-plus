@@ -95,6 +95,11 @@ zmieniane, poza własną funkcją zapisu gry.
   na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.3**: poprawka: gdy w grze byli znajomi, klawisze hosta (F5, F8, F9, Shift+F9, F6, F7) mogły przestać
+  działać po przeładowaniu poziomu (szybkie wczytanie, menu punktów kontrolnych, kopia zapasowa, koniec gry)
+  i nie działały aż do następnego przeładowania. Teraz mod zawsze czyta klawisze z własnej postaci hosta.
+  Sprawdzone prawdziwymi naciśnięciami klawiszy na wersji gry v1.5.0.23622 z 1, 2, 4 i 8 graczami, kilka
+  przeładowań z rzędu.
 - **1.3.2**: raporty o awariach podają teraz loadery DLL innych modów, które widać w awarii (na przykład
   `version.dll` / `winmm.dll` obok gry), więc awarię przez cudzy loader da się odróżnić od awarii tego moda. Nowa
   wskazówka w sekcji Zgodność na wypadek awarii zaraz po starcie. Sprawdzone na wersji gry v1.5.0.23622 z 1 i 2
