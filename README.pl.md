@@ -86,12 +86,16 @@ Usuń `ue4ss\Mods\RVCheckpointPlus`. Szybkie zapisy są w jego folderze `saves`.
 zmieniane, poza własną funkcją zapisu gry.
 
 ## Zgodność
-- Sprawdzone na wersji gry **v1.4.1.22327** (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
+- Sprawdzone na wersji gry **v1.5.0.23622** (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
 - Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 - Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw
   zaktualizuj UE4SS.
 
 ## Zmiany
+- **1.3.1**: poprawka: szybki zapis, szybkie wczytanie i menu F8 / Shift+F9 nie działały w wersjach gry bez nazwy
+  zapisu, którą czyta mod (błąd "attempt to call a TrivialObject value"). Teraz mod sprawdza każdą wartość, którą
+  czyta z gry, i wyłącza tylko to, czego dana wersja nie ma (tam: jeden szybki zapis na mapę, bez kopii zapasowych).
+  Stabilniej przy zmianie poziomu. Sprawdzone na wersji gry v1.5.0.23622 z 1, 2, 4 i 8 graczami.
 - **1.3.0**: do **8 graczy** (tylko host, `max_players` w `config.lua`; sprawdzone przez IP z 2–8 graczami, lobby
   Steam rośnie do 8). Wczytanie szybkiego zapisu przy wielu graczach: nikt nie trafia na cudze miejsce, a gracze,
   którzy stali poza kamperem, wracają na ziemię zamiast na jakąś część kampera.

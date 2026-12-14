@@ -66,7 +66,7 @@ RV Checkpoint+ 增加了：
 删除 `ue4ss\Mods\RVCheckpointPlus`。快速存档保存在它的 `saves` 文件夹里。你的普通存档除了游戏自身的存档功能外，永远不会被修改。
 
 ## 兼容性
-- 已在游戏版本 **v1.4.1.22327**（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
+- 已在游戏版本 **v1.5.0.23622**（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
 - 其他修改玩家上限的模组：RV Checkpoint+ 只会提高上限，绝不会降低。
 - 不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
 

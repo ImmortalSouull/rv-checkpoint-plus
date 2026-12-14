@@ -79,7 +79,7 @@ Auto-Speichern, Sicherungen, Spielerlimit (`max_players`) und Dauer der Bildschi
 werden nie verändert, außer durch die Speicherfunktion des Spiels selbst.
 
 ## Kompatibilität
-- Getestet mit Spielversion **v1.4.1.22327** (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
+- Getestet mit Spielversion **v1.5.0.23622** (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
 - Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 - Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
 

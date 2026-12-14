@@ -79,7 +79,7 @@ Borra `ue4ss\Mods\RVCheckpointPlus`. Los guardados rápidos están en su carpeta
 cambian, salvo por la función de guardado del propio juego.
 
 ## Compatibilidad
-- Probado con la versión del juego **v1.4.1.22327** (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
+- Probado con la versión del juego **v1.5.0.23622** (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
 - Otros mods que cambian el límite de jugadores: RV Checkpoint+ solo sube el límite, nunca lo baja.
 - No sustituye archivos del juego ni usa mods pak. Si deja de funcionar tras una actualización, actualiza primero UE4SS.
 

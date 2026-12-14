@@ -85,11 +85,15 @@ Delete `ue4ss\Mods\RVCheckpointPlus`. Quick saves live in its `saves` folder. Yo
 changed, except by the game's own save function.
 
 ## Compatibility
-- Tested on game version **v1.4.1.22327** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
+- Tested on game version **v1.5.0.23622** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
 - Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 
 ## Changes
+- **1.3.1**: fix: quick save, quick load and the F8 / Shift+F9 menus stopped working on game builds that don't
+  have the save name the mod reads (error "attempt to call a TrivialObject value"). The mod now checks every value it
+  reads from the game and turns off only what a build doesn't have (there: one quick save per map, no backups).
+  Steadier during level changes. Checked on game v1.5.0.23622 with 1, 2, 4 and 8 players.
 - **1.3.0**: up to **8 players** (host only, `max_players` in `config.lua`; tested over IP with 2-8 players, Steam lobby
   grows to 8). Loading a quick save with many players: nobody is put on someone else's spot, and players who stood
   outside the RV come back onto the ground instead of onto a part of the RV.

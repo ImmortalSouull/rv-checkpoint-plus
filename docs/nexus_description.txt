@@ -60,13 +60,14 @@ Delete [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Quick saves live in
 
 [size=4][b][color=#c0473a]Compatibility[/color][/b][/size]
 [list]
-[*]Tested on game version [b]v1.4.1.22327[/b] (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Tested on game version [b]v1.5.0.23622[/b] (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 [*]It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
 [/list]
 
 [size=4][b][color=#c0473a]Changes[/color][/b][/size]
 [list]
+[*][b]1.3.1[/b]: fix: quick save, quick load and the F8 / Shift+F9 menus stopped working on game builds that don't have the save name the mod reads (error "attempt to call a TrivialObject value"). The mod now checks every value it reads from the game and turns off only what a build doesn't have (there: one quick save per map, no backups). Steadier during level changes. Checked on game v1.5.0.23622 with 1, 2, 4 and 8 players.
 [*][b]1.3.0[/b]: up to [b]8 players[/b] (host only, [font=Courier New]max_players[/font] in [font=Courier New]config.lua[/font]; tested over IP with 2-8 players, Steam lobby grows to 8). Loading a quick save with many players: nobody is put on someone else's spot, and players who stood outside the RV come back onto the ground instead of onto a part of the RV.
 [*][b]1.2.3[/b]: crash fix: the mod's loop and keys now run only on the game's own thread (UE4SS's async loop, delays and key binds ran our Lua on other threads at the same time - the likely cause of the crashes inside UE4SS some players had).
 [*][b]1.2.2[/b]: steadier after a game over or a level change during a quick load (the mod no longer keeps players from an old level); error reports list the other UE4SS mods you run, so crashes from another mod are told apart.
@@ -149,13 +150,14 @@ RV Checkpoint+ добавляет:
 
 [size=4][b][color=#c0473a]Совместимость[/color][/b][/size]
 [list]
-[*]Проверено на версии игры [b]v1.4.1.22327[/b] (UE 5.6) с UE4SS v3.0.1-1218, карта Mabutts Valley.
+[*]Проверено на версии игры [b]v1.5.0.23622[/b] (UE 5.6) с UE4SS v3.0.1-1218, карта Mabutts Valley.
 [*]Другие моды, меняющие лимит игроков: RV Checkpoint+ только поднимает лимит и никогда его не снижает.
 [*]Мод не заменяет файлы игры и не использует pak-моды. Если после обновления игры он перестал работать, сначала обновите UE4SS.
 [/list]
 
 [size=4][b][color=#c0473a]Изменения[/color][/b][/size]
 [list]
+[*][b]1.3.1[/b]: исправление: быстрое сохранение, быстрая загрузка и меню F8 / Shift+F9 не работали на сборках игры, в которых нет имени сохранения, которое читает мод (ошибка "attempt to call a TrivialObject value"). Теперь мод проверяет каждое значение, которое читает из игры, и отключает только то, чего в сборке нет (там: одно быстрое сохранение на карту, без бэкапов). Стабильнее при смене уровня. Проверено на версии игры v1.5.0.23622 с 1, 2, 4 и 8 игроками.
 [*][b]1.3.0[/b]: до [b]8 игроков[/b] (только у хоста, [font=Courier New]max_players[/font] в [font=Courier New]config.lua[/font]; проверено по IP с 2–8 игроками, лобби Steam вырастает до 8). Загрузка быстрого сохранения при большом числе игроков: мод никого не ставит на чужое место, а игроки, стоявшие снаружи RV, возвращаются на землю, а не на какую-нибудь часть RV.
 [*][b]1.2.3[/b]: исправление вылетов: цикл мода и клавиши теперь работают только в игровом потоке (асинхронный цикл, задержки и привязки клавиш UE4SS запускали наш Lua в других потоках одновременно — вероятная причина вылетов внутри UE4SS у некоторых игроков).
 [*][b]1.2.2[/b]: стабильнее после проигрыша или смены уровня во время быстрой загрузки (мод больше не держит игроков со старого уровня); в отчёты об ошибках попадает список других модов UE4SS, чтобы отличать вылеты из-за чужого мода.
@@ -239,13 +241,14 @@ Usuń [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Szybkie zapisy są w
 
 [size=4][b][color=#c0473a]Zgodność[/color][/b][/size]
 [list]
-[*]Sprawdzone na wersji gry [b]v1.4.1.22327[/b] (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Sprawdzone na wersji gry [b]v1.5.0.23622[/b] (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 [*]Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw zaktualizuj UE4SS.
 [/list]
 
 [size=4][b][color=#c0473a]Zmiany[/color][/b][/size]
 [list]
+[*][b]1.3.1[/b]: poprawka: szybki zapis, szybkie wczytanie i menu F8 / Shift+F9 nie działały w wersjach gry bez nazwy zapisu, którą czyta mod (błąd "attempt to call a TrivialObject value"). Teraz mod sprawdza każdą wartość, którą czyta z gry, i wyłącza tylko to, czego dana wersja nie ma (tam: jeden szybki zapis na mapę, bez kopii zapasowych). Stabilniej przy zmianie poziomu. Sprawdzone na wersji gry v1.5.0.23622 z 1, 2, 4 i 8 graczami.
 [*][b]1.3.0[/b]: do [b]8 graczy[/b] (tylko host, [font=Courier New]max_players[/font] w [font=Courier New]config.lua[/font]; sprawdzone przez IP z 2–8 graczami, lobby Steam rośnie do 8). Wczytanie szybkiego zapisu przy wielu graczach: nikt nie trafia na cudze miejsce, a gracze, którzy stali poza kamperem, wracają na ziemię zamiast na jakąś część kampera.
 [*][b]1.2.3[/b]: poprawka awarii: pętla moda i klawisze działają teraz tylko w wątku gry (asynchroniczna pętla, opóźnienia i skróty UE4SS uruchamiały nasz Lua w innych wątkach jednocześnie — prawdopodobna przyczyna awarii w UE4SS u części graczy).
 [*][b]1.2.2[/b]: stabilniej po przegranej lub zmianie poziomu w trakcie szybkiego wczytywania (mod nie trzyma już graczy ze starego poziomu); raporty błędów zawierają listę innych modów UE4SS, by odróżnić awarie z cudzego moda.
@@ -331,7 +334,7 @@ Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/f
 
 [size=4][b][color=#c0473a]Kompatibilität[/color][/b][/size]
 [list]
-[*]Getestet mit Spielversion [b]v1.4.1.22327[/b] (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Getestet mit Spielversion [b]v1.5.0.23622[/b] (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 [*]Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
 [/list]
@@ -413,7 +416,7 @@ Borra [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Los guardados rápid
 
 [size=4][b][color=#c0473a]Compatibilidad[/color][/b][/size]
 [list]
-[*]Probado con la versión del juego [b]v1.4.1.22327[/b] (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Probado con la versión del juego [b]v1.5.0.23622[/b] (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Otros mods que cambian el límite de jugadores: RV Checkpoint+ solo sube el límite, nunca lo baja.
 [*]No sustituye archivos del juego ni usa mods pak. Si deja de funcionar tras una actualización, actualiza primero UE4SS.
 [/list]
@@ -495,7 +498,7 @@ Apague [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Os salvamentos ráp
 
 [size=4][b][color=#c0473a]Compatibilidade[/color][/b][/size]
 [list]
-[*]Testado na versão do jogo [b]v1.4.1.22327[/b] (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
+[*]Testado na versão do jogo [b]v1.5.0.23622[/b] (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Outros mods que mudam o limite de jogadores: o RV Checkpoint+ só aumenta o limite, nunca o diminui.
 [*]Não substitui arquivos do jogo nem usa mods pak. Se parar de funcionar após uma atualização, atualize primeiro o UE4SS.
 [/list]
@@ -577,7 +580,7 @@ RV Checkpoint+ 增加了：
 
 [size=4][b][color=#c0473a]兼容性[/color][/b][/size]
 [list]
-[*]已在游戏版本 [b]v1.4.1.22327[/b]（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
+[*]已在游戏版本 [b]v1.5.0.23622[/b]（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
 [*]其他修改玩家上限的模组：RV Checkpoint+ 只会提高上限，绝不会降低。
 [*]不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
 [/list]
