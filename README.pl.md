@@ -90,8 +90,15 @@ zmieniane, poza własną funkcją zapisu gry.
 - Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 - Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw
   zaktualizuj UE4SS.
+- Gra wyłącza się zaraz po starcie po dodaniu innego moda: ten sam loader DLL może leżeć w `Ride\Binaries\Win64`
+  pod dwiema nazwami (na przykład `version.dll` i `winmm.dll`). Zostaw ten, którego wymaga inny mod, a drugi zmień
+  na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.2**: raporty o awariach podają teraz loadery DLL innych modów, które widać w awarii (na przykład
+  `version.dll` / `winmm.dll` obok gry), więc awarię przez cudzy loader da się odróżnić od awarii tego moda. Nowa
+  wskazówka w sekcji Zgodność na wypadek awarii zaraz po starcie. Sprawdzone na wersji gry v1.5.0.23622 z 1 i 2
+  graczami.
 - **1.3.1**: poprawka: szybki zapis, szybkie wczytanie i menu F8 / Shift+F9 nie działały w wersjach gry bez nazwy
   zapisu, którą czyta mod (błąd "attempt to call a TrivialObject value"). Teraz mod sprawdza każdą wartość, którą
   czyta z gry, i wyłącza tylko to, czego dana wersja nie ma (tam: jeden szybki zapis na mapę, bez kopii zapasowych).

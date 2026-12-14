@@ -63,10 +63,12 @@ Delete [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Quick saves live in
 [*]Tested on game version [b]v1.5.0.23622[/b] (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 [*]It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
+[*]The game crashes right at start after you added another mod: the same DLL loader may sit in [font=Courier New]Ride\Binaries\Win64[/font] under two names (for example [font=Courier New]version.dll[/font] and [font=Courier New]winmm.dll[/font]). Keep the one the other mod asks for and rename the second to [font=Courier New].off[/font]. [font=Courier New]dwmapi.dll[/font] is UE4SS, which RV Checkpoint+ needs: keep that one.
 [/list]
 
 [size=4][b][color=#c0473a]Changes[/color][/b][/size]
 [list]
+[*][b]1.3.2[/b]: crash reports now name other mods' DLL loaders that show up in the crash (for example [font=Courier New]version.dll[/font] / [font=Courier New]winmm.dll[/font] next to the game), so a crash caused by another mod's loader is told apart from this mod's. New tip under Compatibility for a crash right at start. Checked on game v1.5.0.23622 with 1 and 2 players.
 [*][b]1.3.1[/b]: fix: quick save, quick load and the F8 / Shift+F9 menus stopped working on game builds that don't have the save name the mod reads (error "attempt to call a TrivialObject value"). The mod now checks every value it reads from the game and turns off only what a build doesn't have (there: one quick save per map, no backups). Steadier during level changes. Checked on game v1.5.0.23622 with 1, 2, 4 and 8 players.
 [*][b]1.3.0[/b]: up to [b]8 players[/b] (host only, [font=Courier New]max_players[/font] in [font=Courier New]config.lua[/font]; tested over IP with 2-8 players, Steam lobby grows to 8). Loading a quick save with many players: nobody is put on someone else's spot, and players who stood outside the RV come back onto the ground instead of onto a part of the RV.
 [*][b]1.2.3[/b]: crash fix: the mod's loop and keys now run only on the game's own thread (UE4SS's async loop, delays and key binds ran our Lua on other threads at the same time - the likely cause of the crashes inside UE4SS some players had).
@@ -153,10 +155,12 @@ RV Checkpoint+ добавляет:
 [*]Проверено на версии игры [b]v1.5.0.23622[/b] (UE 5.6) с UE4SS v3.0.1-1218, карта Mabutts Valley.
 [*]Другие моды, меняющие лимит игроков: RV Checkpoint+ только поднимает лимит и никогда его не снижает.
 [*]Мод не заменяет файлы игры и не использует pak-моды. Если после обновления игры он перестал работать, сначала обновите UE4SS.
+[*]Игра вылетает сразу при запуске после установки другого мода: возможно, в папке [font=Courier New]Ride\Binaries\Win64[/font] один и тот же загрузчик DLL лежит под двумя именами (например, [font=Courier New]version.dll[/font] и [font=Courier New]winmm.dll[/font]). Оставьте тот, что нужен другому моду, второй переименуйте в [font=Courier New].off[/font]. [font=Courier New]dwmapi.dll[/font] - это UE4SS, он нужен RV Checkpoint+: его оставьте.
 [/list]
 
 [size=4][b][color=#c0473a]Изменения[/color][/b][/size]
 [list]
+[*][b]1.3.2[/b]: отчёты о вылетах теперь называют загрузчики DLL других модов, которые есть в вылете (например, [font=Courier New]version.dll[/font] / [font=Courier New]winmm.dll[/font] рядом с игрой): так вылет из-за чужого загрузчика отличается от вылета этого мода. Новый совет в разделе «Совместимость» на случай вылета сразу при запуске. Проверено на версии игры v1.5.0.23622 с 1 и 2 игроками.
 [*][b]1.3.1[/b]: исправление: быстрое сохранение, быстрая загрузка и меню F8 / Shift+F9 не работали на сборках игры, в которых нет имени сохранения, которое читает мод (ошибка "attempt to call a TrivialObject value"). Теперь мод проверяет каждое значение, которое читает из игры, и отключает только то, чего в сборке нет (там: одно быстрое сохранение на карту, без бэкапов). Стабильнее при смене уровня. Проверено на версии игры v1.5.0.23622 с 1, 2, 4 и 8 игроками.
 [*][b]1.3.0[/b]: до [b]8 игроков[/b] (только у хоста, [font=Courier New]max_players[/font] в [font=Courier New]config.lua[/font]; проверено по IP с 2–8 игроками, лобби Steam вырастает до 8). Загрузка быстрого сохранения при большом числе игроков: мод никого не ставит на чужое место, а игроки, стоявшие снаружи RV, возвращаются на землю, а не на какую-нибудь часть RV.
 [*][b]1.2.3[/b]: исправление вылетов: цикл мода и клавиши теперь работают только в игровом потоке (асинхронный цикл, задержки и привязки клавиш UE4SS запускали наш Lua в других потоках одновременно — вероятная причина вылетов внутри UE4SS у некоторых игроков).
@@ -244,10 +248,12 @@ Usuń [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Szybkie zapisy są w
 [*]Sprawdzone na wersji gry [b]v1.5.0.23622[/b] (UE 5.6) z UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Inne mody zmieniające limit graczy: RV Checkpoint+ tylko podnosi limit, nigdy go nie obniża.
 [*]Nie podmienia żadnych plików gry i nie używa modów pak. Jeśli po aktualizacji gry przestanie działać, najpierw zaktualizuj UE4SS.
+[*]Gra wyłącza się zaraz po starcie po dodaniu innego moda: ten sam loader DLL może leżeć w [font=Courier New]Ride\Binaries\Win64[/font] pod dwiema nazwami (na przykład [font=Courier New]version.dll[/font] i [font=Courier New]winmm.dll[/font]). Zostaw ten, którego wymaga inny mod, a drugi zmień na [font=Courier New].off[/font]. [font=Courier New]dwmapi.dll[/font] to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 [/list]
 
 [size=4][b][color=#c0473a]Zmiany[/color][/b][/size]
 [list]
+[*][b]1.3.2[/b]: raporty o awariach podają teraz loadery DLL innych modów, które widać w awarii (na przykład [font=Courier New]version.dll[/font] / [font=Courier New]winmm.dll[/font] obok gry), więc awarię przez cudzy loader da się odróżnić od awarii tego moda. Nowa wskazówka w sekcji Zgodność na wypadek awarii zaraz po starcie. Sprawdzone na wersji gry v1.5.0.23622 z 1 i 2 graczami.
 [*][b]1.3.1[/b]: poprawka: szybki zapis, szybkie wczytanie i menu F8 / Shift+F9 nie działały w wersjach gry bez nazwy zapisu, którą czyta mod (błąd "attempt to call a TrivialObject value"). Teraz mod sprawdza każdą wartość, którą czyta z gry, i wyłącza tylko to, czego dana wersja nie ma (tam: jeden szybki zapis na mapę, bez kopii zapasowych). Stabilniej przy zmianie poziomu. Sprawdzone na wersji gry v1.5.0.23622 z 1, 2, 4 i 8 graczami.
 [*][b]1.3.0[/b]: do [b]8 graczy[/b] (tylko host, [font=Courier New]max_players[/font] w [font=Courier New]config.lua[/font]; sprawdzone przez IP z 2–8 graczami, lobby Steam rośnie do 8). Wczytanie szybkiego zapisu przy wielu graczach: nikt nie trafia na cudze miejsce, a gracze, którzy stali poza kamperem, wracają na ziemię zamiast na jakąś część kampera.
 [*][b]1.2.3[/b]: poprawka awarii: pętla moda i klawisze działają teraz tylko w wątku gry (asynchroniczna pętla, opóźnienia i skróty UE4SS uruchamiały nasz Lua w innych wątkach jednocześnie — prawdopodobna przyczyna awarii w UE4SS u części graczy).
@@ -337,6 +343,7 @@ Einstellungen stehen in [font=Courier New]RVCheckpointPlus\Scripts\config.lua[/f
 [*]Getestet mit Spielversion [b]v1.5.0.23622[/b] (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 [*]Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
+[*]Das Spiel stürzt direkt beim Start ab, nachdem eine andere Mod dazukam: Derselbe DLL-Loader liegt eventuell unter zwei Namen in [font=Courier New]Ride\Binaries\Win64[/font] (zum Beispiel [font=Courier New]version.dll[/font] und [font=Courier New]winmm.dll[/font]). Den behalten, den die andere Mod verlangt, den zweiten in [font=Courier New].off[/font] umbenennen. [font=Courier New]dwmapi.dll[/font] ist UE4SS, das RV Checkpoint+ braucht: das bleibt.
 [/list]
 
 [size=4][b][color=#c0473a]Änderungen[/color][/b][/size]
@@ -419,6 +426,7 @@ Borra [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Los guardados rápid
 [*]Probado con la versión del juego [b]v1.5.0.23622[/b] (UE 5.6) y UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Otros mods que cambian el límite de jugadores: RV Checkpoint+ solo sube el límite, nunca lo baja.
 [*]No sustituye archivos del juego ni usa mods pak. Si deja de funcionar tras una actualización, actualiza primero UE4SS.
+[*]El juego se cierra nada más arrancar después de añadir otro mod: puede que el mismo cargador DLL esté en [font=Courier New]Ride\Binaries\Win64[/font] con dos nombres (por ejemplo [font=Courier New]version.dll[/font] y [font=Courier New]winmm.dll[/font]). Deja el que pide el otro mod y cambia el segundo a [font=Courier New].off[/font]. [font=Courier New]dwmapi.dll[/font] es UE4SS, que RV Checkpoint+ necesita: ese se queda.
 [/list]
 
 [size=4][b][color=#c0473a]Cambios[/color][/b][/size]
@@ -501,6 +509,7 @@ Apague [font=Courier New]ue4ss\Mods\RVCheckpointPlus[/font]. Os salvamentos ráp
 [*]Testado na versão do jogo [b]v1.5.0.23622[/b] (UE 5.6) com UE4SS v3.0.1-1218, Mabutts Valley.
 [*]Outros mods que mudam o limite de jogadores: o RV Checkpoint+ só aumenta o limite, nunca o diminui.
 [*]Não substitui arquivos do jogo nem usa mods pak. Se parar de funcionar após uma atualização, atualize primeiro o UE4SS.
+[*]O jogo fecha logo ao iniciar depois de adicionar outro mod: o mesmo carregador DLL pode estar em [font=Courier New]Ride\Binaries\Win64[/font] com dois nomes (por exemplo [font=Courier New]version.dll[/font] e [font=Courier New]winmm.dll[/font]). Mantenha o que o outro mod pede e renomeie o segundo para [font=Courier New].off[/font]. [font=Courier New]dwmapi.dll[/font] é o UE4SS, que o RV Checkpoint+ precisa: mantenha esse.
 [/list]
 
 [size=4][b][color=#c0473a]Mudanças[/color][/b][/size]
@@ -583,6 +592,7 @@ RV Checkpoint+ 增加了：
 [*]已在游戏版本 [b]v1.5.0.23622[/b]（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
 [*]其他修改玩家上限的模组：RV Checkpoint+ 只会提高上限，绝不会降低。
 [*]不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
+[*]加装其他模组后游戏一启动就崩溃：同一个 DLL 加载器可能以两个名字放在 [font=Courier New]Ride\Binaries\Win64[/font] 里（例如 [font=Courier New]version.dll[/font] 和 [font=Courier New]winmm.dll[/font]）。保留另一个模组需要的那个，把另一个改名为 [font=Courier New].off[/font]。[font=Courier New]dwmapi.dll[/font] 是 RV Checkpoint+ 需要的 UE4SS，请保留。
 [/list]
 
 [size=4][b][color=#c0473a]更新记录[/color][/b][/size]

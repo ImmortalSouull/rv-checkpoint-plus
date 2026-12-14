@@ -88,8 +88,14 @@ changed, except by the game's own save function.
 - Tested on game version **v1.5.0.23622** (UE 5.6) with UE4SS v3.0.1-1218, Mabutts Valley.
 - Other mods that change the player limit: RV Checkpoint+ only ever raises the limit, never lowers it.
 - It doesn't replace any game files and uses no pak mods. If it stops working after a game update, update UE4SS first.
+- The game crashes right at start after you added another mod: the same DLL loader may sit in
+  `Ride\Binaries\Win64` under two names (for example `version.dll` and `winmm.dll`). Keep the one the other mod
+  asks for and rename the second to `.off`. `dwmapi.dll` is UE4SS, which RV Checkpoint+ needs: keep that one.
 
 ## Changes
+- **1.3.2**: crash reports now name other mods' DLL loaders that show up in the crash (for example `version.dll` /
+  `winmm.dll` next to the game), so a crash caused by another mod's loader is told apart from this mod's. New tip
+  under Compatibility for a crash right at start. Checked on game v1.5.0.23622 with 1 and 2 players.
 - **1.3.1**: fix: quick save, quick load and the F8 / Shift+F9 menus stopped working on game builds that don't
   have the save name the mod reads (error "attempt to call a TrivialObject value"). The mod now checks every value it
   reads from the game and turns off only what a build doesn't have (there: one quick save per map, no backups).

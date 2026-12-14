@@ -69,6 +69,8 @@ RV Checkpoint+ 增加了：
 - 已在游戏版本 **v1.5.0.23622**（UE 5.6）和 UE4SS v3.0.1-1218、Mabutts Valley 地图上测试。
 - 其他修改玩家上限的模组：RV Checkpoint+ 只会提高上限，绝不会降低。
 - 不替换任何游戏文件，也不使用 pak 模组。如果游戏更新后失效，请先更新 UE4SS。
+- 加装其他模组后游戏一启动就崩溃：同一个 DLL 加载器可能以两个名字放在 `Ride\Binaries\Win64` 里（例如 `version.dll` 和
+  `winmm.dll`）。保留另一个模组需要的那个，把另一个改名为 `.off`。`dwmapi.dll` 是 RV Checkpoint+ 需要的 UE4SS，请保留。
 
 ## 更新记录
 见[英文页面](README.md#changes)。

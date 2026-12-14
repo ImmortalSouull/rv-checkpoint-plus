@@ -82,6 +82,9 @@ werden nie verändert, außer durch die Speicherfunktion des Spiels selbst.
 - Getestet mit Spielversion **v1.5.0.23622** (UE 5.6) und UE4SS v3.0.1-1218, Mabutts Valley.
 - Andere Mods, die das Spielerlimit ändern: RV Checkpoint+ hebt das Limit immer nur an, senkt es nie.
 - Ersetzt keine Spieldateien und nutzt keine Pak-Mods. Funktioniert sie nach einem Spielupdate nicht mehr, zuerst UE4SS aktualisieren.
+- Das Spiel stürzt direkt beim Start ab, nachdem eine andere Mod dazukam: Derselbe DLL-Loader liegt eventuell unter
+  zwei Namen in `Ride\Binaries\Win64` (zum Beispiel `version.dll` und `winmm.dll`). Den behalten, den die andere
+  Mod verlangt, den zweiten in `.off` umbenennen. `dwmapi.dll` ist UE4SS, das RV Checkpoint+ braucht: das bleibt.
 
 ## Änderungen
 Siehe die [englische Seite](README.md#changes).
