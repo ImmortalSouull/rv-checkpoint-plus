@@ -95,6 +95,10 @@ zmieniane, poza własną funkcją zapisu gry.
   na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.4**: lepsze raporty o awariach. Raport podaje teraz wersję UE4SS, inne mody UE4SS z sesji, w której gra się
+  zawiesiła, i to, co ten mod wtedy robił, więc łatwiej znaleźć przyczynę. Z raportów znikły też nazwy graczy
+  (linie czatu głosowego i dołączania z logu gry), nazwy sesji i kody dołączania. Zapis, wczytywanie i klawisze
+  działają jak wcześniej. Sprawdzone na wersji gry v1.5.0.23622 z 1, 4 i 8 graczami.
 - **1.3.3**: poprawka: gdy w grze byli znajomi, klawisze hosta (F5, F8, F9, Shift+F9, F6, F7) mogły przestać
   działać po przeładowaniu poziomu (szybkie wczytanie, menu punktów kontrolnych, kopia zapasowa, koniec gry)
   i nie działały aż do następnego przeładowania. Teraz mod zawsze czyta klawisze z własnej postaci hosta.
