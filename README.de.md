@@ -26,6 +26,7 @@ RV Checkpoint+ fügt hinzu:
 | **F6** | **Befreien.** Setzt dich neben die Tür des Wohnmobils. **Umschalt+F6** holt alle Spieler zum Wohnmobil. |
 | (auto) | **Reparaturen werden gespeichert**, ein paar Sekunden nachdem das Wohnmobil repariert wurde, sodass ein Neuladen sie nicht rückgängig macht. |
 | (auto) | **Bis zu 8 Spieler.** Der Host kann bis zu 8 Spieler beitreten lassen statt der 4 des Spiels (`max_players` in `config.lua`). |
+| (auto) | **In deiner Sprache.** Die Meldungen folgen der Sprache des Spiels (Deutsch, Englisch, Russisch, Spanisch, Polnisch, brasilianisches Portugiesisch, vereinfachtes Chinesisch); `language` in `config.lua` wählt eine andere. |
 
 Mehr Details:
 - **Game Over behält deinen Schnellspeicherstand.** Wird das Wohnmobil zerstört, startet das Spiel neu und die Mod setzt

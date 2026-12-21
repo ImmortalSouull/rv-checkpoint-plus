@@ -26,6 +26,7 @@ O RV Checkpoint+ adiciona:
 | **F6** | **Desatolar.** Coloca você ao lado da porta do trailer. **Shift+F6** traz todos os jogadores para o trailer. |
 | (auto) | **Os reparos são salvos** alguns segundos depois de consertar o trailer, então recarregar não os desfaz mais. |
 | (auto) | **Até 8 jogadores.** O anfitrião pode deixar entrar até 8 jogadores em vez dos 4 do jogo (`max_players` no `config.lua`). |
+| (auto) | **No seu idioma.** As mensagens seguem o idioma do jogo (português do Brasil, inglês, russo, alemão, espanhol, polonês, chinês simplificado); `language` no `config.lua` escolhe outro. |
 
 Mais detalhes:
 - **O fim de jogo mantém seu salvamento rápido.** Quando o trailer é destruído, o jogo reinicia e o mod coloca o trailer

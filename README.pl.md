@@ -28,6 +28,7 @@ RV Checkpoint+ dodaje:
 | **F6** | **Odblokuj.** Stawia Cię przy drzwiach kampera. **Shift+F6** sprowadza do kampera wszystkich graczy. |
 | (auto) | **Naprawy są zapisywane** kilka sekund po naprawie kampera, więc wczytanie już ich nie cofa. |
 | (auto) | **Do 8 graczy.** Host może wpuścić do gry do 8 graczy zamiast standardowych 4 (`max_players` w `config.lua`). |
+| (auto) | **W twoim języku.** Komunikaty są w języku gry (polski, angielski, rosyjski, niemiecki, hiszpański, portugalski brazylijski, chiński uproszczony); inny wybierzesz w `language` w `config.lua`. |
 
 Więcej szczegółów:
 - **Koniec gry zachowuje szybki zapis.** Gdy kamper zostanie zniszczony, gra startuje od nowa, a mod ustawia kampera
@@ -95,6 +96,8 @@ zmieniane, poza własną funkcją zapisu gry.
   na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.6**: komunikaty moda są w języku gry (7 języków, `language` w `config.lua`), a mod powie raz, gdy pojawi się nowa wersja
+  (`check_updates` w `config.lua`; GitHub jest pytany tylko o numer wersji, nic o tobie nie jest wysyłane).
 - **1.3.5**: W raportach błędów nie ma już niczego osobistego, sprawdzone w całym kodzie na zmyślonych graczach: nazwy
   (Windows, PC, Steam, nicki), adresy IP, Steam ID i inne numery, adresy e-mail i ścieżki folderów są usuwane z
   każdego tekstu przed wysłaniem. Zrzuty pamięci nie są wysyłane, a serwer raportów nie ustala już miasta na

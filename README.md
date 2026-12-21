@@ -27,6 +27,7 @@ RV Checkpoint+ adds:
 | **F6** | **Unstuck.** Puts you next to the RV door. **Shift+F6** brings every player to the RV. |
 | (auto) | **Repairs are saved** a few seconds after the RV gets repaired, so a reload no longer undoes them. |
 | (auto) | **Up to 8 players.** The host can let up to 8 players join instead of the game's 4 (`max_players` in `config.lua`). |
+| (auto) | **In your language.** Messages follow the game's language (English, Russian, German, Spanish, Polish, Brazilian Portuguese, Simplified Chinese); `language` in `config.lua` picks another one. |
 
 More details:
 - **Game over keeps your quick save.** When the RV is destroyed, the game restarts and the mod puts the RV and
@@ -93,6 +94,8 @@ changed, except by the game's own save function.
   asks for and rename the second to `.off`. `dwmapi.dll` is UE4SS, which RV Checkpoint+ needs: keep that one.
 
 ## Changes
+- **1.3.6**: the mod's messages are shown in the game's language (7 languages, `language` in `config.lua`), and it tells you once when a newer version is out
+  (`check_updates` in `config.lua`; only GitHub is asked for the version number, nothing about you is sent).
 - **1.3.5**: Nothing personal in error reports any more, checked in the whole code with made-up players: names (Windows, PC,
   Steam, nicknames), IP addresses, Steam and other ids, mail addresses and folder paths are taken out of every text
   before it is sent. No memory dumps are sent, and the report server no longer works out a city from the sender's

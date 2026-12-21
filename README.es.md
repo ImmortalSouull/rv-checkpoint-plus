@@ -26,6 +26,7 @@ RV Checkpoint+ añade:
 | **F6** | **Desatascar.** Te pone junto a la puerta de la autocaravana. **Mayús+F6** lleva a todos los jugadores a la autocaravana. |
 | (auto) | **Las reparaciones se guardan** unos segundos después de reparar la autocaravana, así que recargar ya no las deshace. |
 | (auto) | **Hasta 8 jugadores.** El anfitrión puede dejar entrar hasta 8 jugadores en vez de los 4 del juego (`max_players` en `config.lua`). |
+| (auto) | **En tu idioma.** Los mensajes siguen el idioma del juego (español, inglés, ruso, alemán, polaco, portugués de Brasil, chino simplificado); `language` en `config.lua` elige otro. |
 
 Más detalles:
 - **El fin de partida conserva tu guardado rápido.** Si la autocaravana se destruye, el juego se reinicia y el mod devuelve
