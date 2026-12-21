@@ -93,6 +93,11 @@ changed, except by the game's own save function.
   asks for and rename the second to `.off`. `dwmapi.dll` is UE4SS, which RV Checkpoint+ needs: keep that one.
 
 ## Changes
+- **1.3.5**: Nothing personal in error reports any more, checked in the whole code with made-up players: names (Windows, PC,
+  Steam, nicknames), IP addresses, Steam and other ids, mail addresses and folder paths are taken out of every text
+  before it is sent. No memory dumps are sent, and the report server no longer works out a city from the sender's
+  address. Reports still waiting on your PC from older versions are deleted, not sent. Saving, loading and the keys
+  work as before.
 - **1.3.4**: better crash reports. A report now says which UE4SS build and which other UE4SS mods ran in the
   session that crashed, and what this mod was doing at that moment, so a crash can be traced to its cause. Reports
   also no longer carry player names (voice chat and join lines of the game log), session names or join codes.

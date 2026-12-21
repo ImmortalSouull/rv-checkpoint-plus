@@ -95,6 +95,11 @@ zmieniane, poza własną funkcją zapisu gry.
   na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.5**: W raportach błędów nie ma już niczego osobistego, sprawdzone w całym kodzie na zmyślonych graczach: nazwy
+  (Windows, PC, Steam, nicki), adresy IP, Steam ID i inne numery, adresy e-mail i ścieżki folderów są usuwane z
+  każdego tekstu przed wysłaniem. Zrzuty pamięci nie są wysyłane, a serwer raportów nie ustala już miasta na
+  podstawie adresu nadawcy. Niewysłane raporty starszych wersji na twoim PC są usuwane, a nie wysyłane. Zapisywanie,
+  wczytywanie i klawisze działają jak wcześniej.
 - **1.3.4**: lepsze raporty o awariach. Raport podaje teraz wersję UE4SS, inne mody UE4SS z sesji, w której gra się
   zawiesiła, i to, co ten mod wtedy robił, więc łatwiej znaleźć przyczynę. Z raportów znikły też nazwy graczy
   (linie czatu głosowego i dołączania z logu gry), nazwy sesji i kody dołączania. Zapis, wczytywanie i klawisze
