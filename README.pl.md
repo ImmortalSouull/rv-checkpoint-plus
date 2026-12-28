@@ -96,6 +96,7 @@ zmieniane, poza własną funkcją zapisu gry.
   na `.off`. `dwmapi.dll` to UE4SS, którego potrzebuje RV Checkpoint+: ten zostaw.
 
 ## Zmiany
+- **1.3.7**: naprawia wyrzucanie do pulpitu przy pierwszym komunikacie moda na ekranie. Zdarzało się to z niektórymi wersjami UE4SS i ze starszą wersją gry. Reszta jak w 1.3.6.
 - **1.3.6**: komunikaty moda są w języku gry (7 języków, `language` w `config.lua`), a mod powie raz, gdy pojawi się nowa wersja
   (`check_updates` w `config.lua`; GitHub jest pytany tylko o numer wersji, nic o tobie nie jest wysyłane).
 - **1.3.5**: W raportach błędów nie ma już niczego osobistego, sprawdzone w całym kodzie na zmyślonych graczach: nazwy

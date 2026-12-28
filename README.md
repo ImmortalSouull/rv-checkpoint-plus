@@ -94,6 +94,7 @@ changed, except by the game's own save function.
   asks for and rename the second to `.off`. `dwmapi.dll` is UE4SS, which RV Checkpoint+ needs: keep that one.
 
 ## Changes
+- **1.3.7**: fixes a game crash at the mod's first message on the screen. It happened with some builds of UE4SS and with an older version of the game. Everything else is as in 1.3.6.
 - **1.3.6**: the mod's messages are shown in the game's language (7 languages, `language` in `config.lua`), and it tells you once when a newer version is out
   (`check_updates` in `config.lua`; only GitHub is asked for the version number, nothing about you is sent).
 - **1.3.5**: Nothing personal in error reports any more, checked in the whole code with made-up players: names (Windows, PC,
